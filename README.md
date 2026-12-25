@@ -1,4 +1,4 @@
-# FAST-DS review brief for your CA
+# ![FAST-DS review brief for your CA](assets/fast-ds-banner.svg)
 
 Use this skill to prepare for a conversation with your chartered accountant (CA) about India’s Foreign Assets of Small Taxpayers - Disclosure Scheme, 2026 (FAST-DS, also called FADS). It compares foreign holdings and income with your filed Indian returns. Your brief shows the years and schedules checked, the evidence for each possible gap and the questions your CA needs to resolve.
 
