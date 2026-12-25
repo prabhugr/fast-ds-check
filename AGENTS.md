@@ -1,6 +1,6 @@
 # FAST-DS check: instructions for AI assistants
 
-This repository holds one skill. It prepares a foreign-asset disclosure brief for a chartered accountant (CA) using the rules for India's FAST-DS 2026 (Foreign Assets of Small Taxpayers - Disclosure Scheme, 2026), which the e-filing portal also calls FADS 2026.
+FAST-DS Check helps a person compare their foreign holdings and income with their filed Indian returns and understand whether a disclosure under FAST-DS may be relevant. The official name is the Foreign Assets of Small Taxpayers - Disclosure Scheme, 2026. The e-filing portal also calls it FADS 2026.
 
 ## When a person asks for help
 

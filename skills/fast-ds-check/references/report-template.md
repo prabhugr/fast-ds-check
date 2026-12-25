@@ -1,8 +1,8 @@
 # Report template
 
-Give two outputs at the end of a check: a short summary in the chat, and a review brief the person can take to their chartered accountant (CA). Offer to save the full report as `fast-ds-check-report.md` in the working folder (`fast-ds-check-work/`), and write the file only after the person agrees.
+Give the person a short answer in the chat. For a case with a possible gap, include a report showing the returns checked, what the supporting records say and which filing options fit the facts. Offer to save it as `fast-ds-check-report.md` in the working folder (`fast-ds-check-work/`) and write the file only after the person agrees.
 
-Keep the section numbers and headings of the full report as they are. A professional who has read one of these reports can then find things quickly in the next.
+Use the section numbers and headings below for the full report so the reader can follow its references.
 
 ## Contents
 
@@ -14,7 +14,7 @@ Keep the section numbers and headings of the full report as they are. A professi
 ## 1. Formatting rules
 
 - Match the length to the case. A person with nothing foreign gets the short form in section 3 and nothing more unless they ask. The full report is for a case with a gap, or one that could have a gap.
-- Lead with the answer. Introduce the label as a preliminary finding for CA review. Name the affected return and the question the evidence raises.
+- Lead with the preliminary finding. Tell the person which year and item it concerns, whether FAST-DS may apply, and what supports that conclusion.
 - Use plain words. Explain a term the first time it appears, for example "Schedule FA, the part of the return that lists foreign assets".
 - Give every amount with its currency. Show every conversion with the rate as published, both currency units, the number of units it prices, its date and its source. For a rate that was looked up during the run, add the address, the date it was read and who read it. Where the documents leave two readings of the cost, give the range and the reading behind each end.
 - Keep quotes short and exact, inside quotation marks, each with its source id and locator. Put your own summary outside the quotation marks.
@@ -32,15 +32,15 @@ Keep the section numbers and headings of the full report as they are. A professi
 
 ## 2. Wording for each verdict
 
-Use the label exactly as written and describe it as a preliminary finding. Open the bottom line with a sentence built on the model for that label, and fill it only with figures from the rules sheet and the facts tables.
+Use the label exactly as written and describe it as a preliminary finding. Adapt the matching sentence below to the evidence actually supplied. If the person described a holding or return from memory, attribute it to their answers. Use figures from the rules sheet and the facts tables.
 
 | Label | Model sentence |
 |---|---|
-| NO GAP FOUND | "On the facts you confirmed, your returns for [years] showed the foreign assets and income you had, so the official documents leave nothing for you to declare under the scheme." |
-| SCHEME NOT AVAILABLE | "A gap exists for [items and years], and the scheme is closed to it because [gate], in the words of [source and locator]: '[quote]'; section 6 shows what the official documents provide outside the scheme." |
-| DECLARATION INDICATED | "A gap exists for [items and years], the scheme is open to it until [date], and the routes we checked leave [specific gap] open. Ask your CA whether a declaration is appropriate. Its estimated cost on these facts is [amount with currency, range with basis, or missing input]." |
-| ANOTHER ROUTE MAY COVER IT | "A gap exists for [items and years], and the official text on [route] appears to reach all of it at [cost], while the scheme stays open to you until [date] at [amount with currency] if you prefer the cover it gives." |
-| CANNOT CONCLUDE YET | "A verdict is not possible yet because [missing fact, source or rule], and [action] would settle it. So far the facts lead to [label] if [fact or reading], and to [label] if [the other]." |
+| NO GAP FOUND | "For [items and years], [what the supporting records show] matches [what the return reported or what the reporting rule required]. The check found no gap to address through FAST-DS for those items." |
+| SCHEME NOT AVAILABLE | "The check found [gap] for [year]. FAST-DS is unavailable for this item because [reason under the cited rule]. [Other option supported by the sources, or question still open]." |
+| DECLARATION INDICATED | "Your records show [gap] for [year]. A voluntary FAST-DS declaration is worth considering because it would cover [specific item] and the other routes we checked leave [issue] open. [Supported cost and deadline, or what is still needed to estimate the cost]." |
+| ANOTHER ROUTE MAY COVER IT | "Your records show [gap] for [year]. Under [source], [route] could address [specific issue]. [State what it leaves open and how it compares with a FAST-DS declaration, identifying any unresolved eligibility or cost]." |
+| CANNOT CONCLUDE YET | "[Missing fact, document or rule] would change whether FAST-DS applies. If [first possibility], [finding]. If [other possibility], [finding]. [Specific record or source] would settle this." |
 
 When the person had nothing foreign at all, the first model becomes: "You told me you had no asset, account or income outside India in any year, so the scheme has nothing to apply to." If a material screening answer is missing, ask for it. Use CANNOT CONCLUDE YET when giving a finding before it is answered.
 
@@ -53,13 +53,13 @@ When the person had nothing foreign at all, the first model becomes: "You told m
 [The model sentence for nothing foreign. It rests on your answers, because no record was checked.]
 - The scheme's window: [closing date from R1, with its status and the days left].
 - [If a message from the department started this: what kind of message it is, and where the person can see the foreign information the department holds about them.]
-If you recall an account, shares from an employer or anything else abroad, run the check again. You can share this screening result with your CA.
+If you later find an overseas account, employer shares or foreign income, run the check again with those details.
 ```
 
 **Standard form, for every other case.** About twelve lines for a simple case, and more where there are several gaps or two readings of the cost. Drop a line that does not apply. Write CANNOT CONCLUDE YET without the confidence bracket, because its model sentence already says where the facts point.
 
 ```
-**Preliminary finding for your CA: [VERDICT LABEL]** (confidence: [high, medium or low])
+Preliminary finding: **[VERDICT LABEL]** (confidence: [high, medium or low])
 [Model sentence for the label. One more sentence with the main reason.]
 - Gap: [assets or income, and the years]
 - Scheme: [open until date, days left; or closed on date; or not available, with the gate]
@@ -68,8 +68,8 @@ If you recall an account, shares from an employer or anything else abroad, run t
 - Sources: [retrieval method and date for material quotes; rules or figures still to verify]
 - Messages and proceedings: [any notice, message or proceeding the person reported, or drop the line]
 - Open items: [facts not known, not yet asked or self-declared, or "none"]
-- For your CA: [a specific filing or correction question, the affected year and the record to check]
-Based on [official documents read on run date, India time; or the rules snapshot dated date, not re-checked in this chat]. Take this brief and the listed records to your CA to agree on the next step.
+- Next step: [the record to check or the filing option to consider for the affected year]
+Based on [official documents read on run date, India time; or the rules snapshot dated date, not re-checked in this chat].
 ```
 
 **Claims the person brought.** When the person quotes an article, a message, an adviser or another AI answer, add one line for each claim under the summary. This block sits outside the twelve lines, so a reply that carries it can run longer. Keep each line to the claim, the official words and the result.
@@ -86,11 +86,11 @@ Results mean the following. "Matches": the official words say the same thing. "D
 Replace every placeholder in square brackets. Add rows as needed.
 
 ```markdown
-# FAST-DS review brief for your CA
+# FAST-DS Check
 
 Prepared on [run date, India time], from [official documents read on that date; or the rules snapshot dated date, not re-checked in this run] and facts you [confirmed on date; or gave in your message, not yet confirmed].
 
-## 1. Preliminary finding for CA review
+## 1. What the check found
 
 **[VERDICT LABEL]** - confidence [high, medium or low], because [one or two reasons]. [For CANNOT CONCLUDE YET, write the label alone.]
 
@@ -188,15 +188,14 @@ Working (keep the command and the input, working and result lines of each output
 - Rules that are snapshot only or not verified: [R-id, and the official link to check]
 - Points where the sources differ or are silent: [point, with the quotes]
 
-## 10. Questions and records for your CA
+## 10. Your next steps
 
 - Read the official page for the scheme: [link for S1 from the registry].
 - If you choose to declare: [where Form 1 sits on the portal, from S4], [last date], [records to keep ready]. Submitting the form, e-verifying it and paying are steps you take yourself, because a declaration is final once made (R12).
 - If you choose another route: [what it involves, and its last date].
-- Questions for the CA: [one to three questions arising from this case. Give the affected year, the route or figure to check and the evidence needed to settle it].
-- Records to bring: [specific return, statement, payslip or notice and the relevant schedule or page from section 3].
+- [If useful, identify the year and the specific return schedule, statement page or calculation the person can share with their chartered accountant (CA) to confirm a filing decision. Omit this line when there is nothing to confirm.]
 
 ## 11. Notice
 
-This brief uses [official documents read on date or the rules snapshot dated date] and the records listed above. The scheme is voluntary. Review the findings and unresolved questions with your CA before choosing a filing route or making a payment.
+This preliminary finding uses [official documents read on date or the rules snapshot dated date] and the records listed above. A declaration under the scheme is voluntary.
 ```

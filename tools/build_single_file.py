@@ -39,11 +39,11 @@ PARTS = PARTS_BEFORE_RULES + ["references/rules.md"] + PARTS_AFTER_RULES
 RULES_FOLDER = "references/rules"
 RULES_INDEX_CUT = "## Entry format"     # the single file keeps the index up to this heading
 
-HEADER = """# FAST-DS review brief for your CA
+HEADER = """# FAST-DS Check
 
-Attach this file to your assistant to prepare a foreign-asset disclosure brief for your chartered accountant (CA). It contains the method, the core rules and the entries the method directly cites. Every included entry retains all of its source quotations. The full library and helper scripts are in the repository.
+Use this guide to check whether your filed Indian returns account for your foreign holdings and income and whether a disclosure under FAST-DS may be relevant. The result shows what was checked, any gaps found by year and the rules behind your filing options.
 
-**How to use it.** Ask your assistant to prepare a FAST-DS review brief for your CA. Share the records you want it to examine. Review the possible gaps and supporting records with your CA to decide what to do.
+**How to use it.** Attach the guide to your assistant and ask, “Could FAST-DS apply to me? Help me check my returns.” You can start with what you remember and add statements or filed returns when a question calls for them.
 
 **Screening.** Check the person's message against the questions in `references/questionnaire.md`. Give the short NO GAP FOUND answer when every material screening point has been answered and supports it.
 

@@ -1,17 +1,17 @@
 ---
 name: fast-ds-check
-description: "Prepare a FAST-DS review brief for a chartered accountant (CA). Use for Indian FAST-DS 2026 (also called FADS), Form 1, Schedule FA, overseas bank or brokerage accounts, employer shares including RSUs and ESPP, omitted foreign income, foreign-asset notices and Black Money Act reporting penalties. Compare the person’s holdings and income with filed returns, identify possible gaps by year, check quotations in official sources and compare filing options. Show calculations, supporting records and case-specific questions for the CA. Use it whenever someone asks whether they need to file or declare under this scheme, or what a gap in their foreign-asset reporting means, even if they do not name the scheme."
+description: "Help someone check whether India’s voluntary FAST-DS 2026 disclosure scheme (also called FADS) may apply to their foreign assets or income. Compare what they held or earned with what their filed income tax returns reported. Identify possible gaps by year, explain the filing options supported by official sources and show the records behind the finding. Use for Form 1, Schedule FA, overseas bank or brokerage accounts, employer shares including RSUs and ESPP, omitted foreign income, foreign-asset notices or Black Money Act reporting penalties, even if the person does not name the scheme."
 license: MIT
 compatibility: "Works in any assistant that can read these files. Web access lets it check the rules against the official sites. The helper scripts need Python 3.8 or later and use only the standard library. Checking quotes in PDF documents also needs pdftotext (Poppler) or pypdf, and about three quarters of the quotes sit in PDFs."
 metadata:
   version: "1.1.0"
 ---
 
-# FAST-DS review brief for your CA
+# FAST-DS Check
 
 FAST-DS 2026 is India's Foreign Assets of Small Taxpayers - Disclosure Scheme, 2026. It sits in the Finance Act, 2026, and the e-filing portal also uses the short name FADS 2026. The scheme lets certain taxpayers declare foreign assets and foreign income that their Indian income tax returns left out.
 
-Prepare a brief for the person and their chartered accountant (CA). Use their records to answer four questions:
+Compare the person’s account statements, employer share records or other evidence with their filed returns. Use what they can supply to answer four questions:
 
 1. Is there a gap between the foreign assets and income they had and what their returns reported?
 2. Is the scheme open to them for that gap, and under which category?
@@ -46,7 +46,7 @@ With no file system, skip the working folder, give the summary in the chat, and 
 2. **Quote, cite and give the status.** Every rule you apply appears with its exact words, source, locator and a status describing the source: confirmed live, previously downloaded official copy (with retrieval date), confirmed in archived copy (with its capture date), confirmed in a copy the person supplied, snapshot only (with the snapshot date), changed (with the new official words), or not verified (the rule could not be read in an official document or in the snapshot).
 3. **Gaps stay visible.** When you cannot read a rule in an official document during the run, say so next to the rule and let it lower your confidence. A confident guess here can cost someone a penalty or a needless payment.
 4. **The scheme is voluntary.** Describe what the documents provide, what each route covers and what it leaves open. Leave the choice to the person. Avoid wording such as "you must file".
-5. **Prepare a brief for the CA.** Frame each finding as preliminary. Include the years and records checked, the documents still needed, and the specific decision the CA should review before filing or payment.
+5. **Explain the finding.** Tell the person what their records show for each year and why the scheme may or may not fit. For any uncertainty that could change the finding, name the fact or document that would settle it.
 6. **The final steps belong to the person.** Submitting Form 1, e-verifying it and paying are the person's own legal acts, and R12 in the rules explains why they cannot be undone. Prepare everything up to that point and let the person take those steps. When they want you to read their filed returns on the portal, ask them to sign in themselves, so that passwords and OTPs stay with them.
 7. **Protect their data.** Tax documents carry PAN, account numbers and income. Keep identifiers out of web searches and URLs, and send a document to an outside service only after the person agrees. The rules check needs network calls only to the official addresses in the registry and to the web archive for those same addresses. Mask identifiers in everything you write, showing the last four characters at most. Write files only in a folder the person has agreed to.
 8. **Be sure of today's date, in India time.** The scheme has a closing date, so a wrong date gives a wrong answer. Take the date from the system clock or from your environment, tell the person which date you used, and ask them when you have no reliable source.
@@ -60,7 +60,7 @@ The commands below show script paths relative to this skill's folder. Run them f
 
 ### Step 1. Set expectations and get the date
 
-Tell the person in a few lines what you will do, what you will ask for, and what stays with them: the decision, and the submission and payment if they go ahead. Explain that the output is a review brief for their CA.
+Start with what the person wants to check. Explain which records would help compare their foreign holdings or income with their return. They choose whether to declare and handle any submission and payment themselves.
 
 Get today's date in India:
 
@@ -93,7 +93,7 @@ The first command takes a minute or two, prints one line per source and writes `
 
 The second command gives each rule a result. Add `--only` with the rule groups you need, for example `--only R1,R5,R7,R18`, to keep the output short.
 
-- `CONFIRMED`: the verifier found the quoted words. Before applying a rule, read the cited passage in context, check the source status and reconcile each rate, fee, limit, date and unit with the supporting text. An unsupported figure stays open for the CA and must be omitted from the calculation.
+- `CONFIRMED`: the verifier found the quoted words. Before applying a rule, read the cited passage in context, check the source status and reconcile each rate, fee, limit, date and unit with the supporting text. If a figure lacks support, flag it as unresolved and leave it out of the calculation.
 - `READ THE SOURCE`: a quotation or a stored figure needs review. Open the document at the place `references/rule-map.md` names, read the passage and apply the official words. Where they differ from the snapshot, report the rule as changed.
 - `PARTLY CONFIRMED`: some evidence is available. State which proposition each located passage supports. Leave any conclusion or figure that depends on missing evidence open.
 - `NOT CHECKED`: none of the rule's documents is on disk. Label the rule snapshot only.
@@ -132,7 +132,7 @@ Build the facts tables defined in `references/questionnaire.md`: T1 Asset regist
 
 ### Step 8. Prepare the preliminary finding
 
-Follow `references/decision-flow.md`. It ends in one of five preliminary findings to discuss with the CA:
+Follow `references/decision-flow.md` to choose the preliminary finding that fits the evidence:
 
 - NO GAP FOUND
 - SCHEME NOT AVAILABLE
@@ -144,7 +144,7 @@ Use `scripts/amounts.py` for every conversion, total and amount, and `scripts/du
 
 ### Step 9. Report
 
-Use `references/report-template.md`. Lead with the preliminary finding, the affected years, and the question the CA should decide. Show the evidence behind each. Offer to save the report as `fast-ds-check-report.md` in the working folder.
+Use `references/report-template.md`. Lead with what the check found and whether a declaration may be worth considering. Name the return and supporting record behind each material gap. If a missing fact affects the choice, explain how it would change the result. Offer to save the report as `fast-ds-check-report.md` in the working folder.
 
 For the table of rules in the report, let the check write the rows, so that no quote is retyped:
 

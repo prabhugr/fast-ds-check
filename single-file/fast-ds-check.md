@@ -1,8 +1,8 @@
-# FAST-DS review brief for your CA
+# FAST-DS Check
 
-Attach this file to your assistant to prepare a foreign-asset disclosure brief for your chartered accountant (CA). It contains the method, the core rules and the entries the method directly cites. Every included entry retains all of its source quotations. The full library and helper scripts are in the repository.
+Use this guide to check whether your filed Indian returns account for your foreign holdings and income and whether a disclosure under FAST-DS may be relevant. The result shows what was checked, any gaps found by year and the rules behind your filing options.
 
-**How to use it.** Ask your assistant to prepare a FAST-DS review brief for your CA. Share the records you want it to examine. Review the possible gaps and supporting records with your CA to decide what to do.
+**How to use it.** Attach the guide to your assistant and ask, “Could FAST-DS apply to me? Help me check my returns.” You can start with what you remember and add statements or filed returns when a question calls for them.
 
 **Screening.** Check the person's message against the questions in `references/questionnaire.md`. Give the short NO GAP FOUND answer when every material screening point has been answered and supports it.
 
@@ -19,11 +19,11 @@ Attach this file to your assistant to prepare a foreign-asset disclosure brief f
 
 # PART: SKILL.md
 
-# FAST-DS review brief for your CA
+# FAST-DS Check
 
 FAST-DS 2026 is India's Foreign Assets of Small Taxpayers - Disclosure Scheme, 2026. It sits in the Finance Act, 2026, and the e-filing portal also uses the short name FADS 2026. The scheme lets certain taxpayers declare foreign assets and foreign income that their Indian income tax returns left out.
 
-Prepare a brief for the person and their chartered accountant (CA). Use their records to answer four questions:
+Compare the person’s account statements, employer share records or other evidence with their filed returns. Use what they can supply to answer four questions:
 
 1. Is there a gap between the foreign assets and income they had and what their returns reported?
 2. Is the scheme open to them for that gap, and under which category?
@@ -58,7 +58,7 @@ With no file system, skip the working folder, give the summary in the chat, and 
 2. **Quote, cite and give the status.** Every rule you apply appears with its exact words, source, locator and a status describing the source: confirmed live, previously downloaded official copy (with retrieval date), confirmed in archived copy (with its capture date), confirmed in a copy the person supplied, snapshot only (with the snapshot date), changed (with the new official words), or not verified (the rule could not be read in an official document or in the snapshot).
 3. **Gaps stay visible.** When you cannot read a rule in an official document during the run, say so next to the rule and let it lower your confidence. A confident guess here can cost someone a penalty or a needless payment.
 4. **The scheme is voluntary.** Describe what the documents provide, what each route covers and what it leaves open. Leave the choice to the person. Avoid wording such as "you must file".
-5. **Prepare a brief for the CA.** Frame each finding as preliminary. Include the years and records checked, the documents still needed, and the specific decision the CA should review before filing or payment.
+5. **Explain the finding.** Tell the person what their records show for each year and why the scheme may or may not fit. For any uncertainty that could change the finding, name the fact or document that would settle it.
 6. **The final steps belong to the person.** Submitting Form 1, e-verifying it and paying are the person's own legal acts, and R12 in the rules explains why they cannot be undone. Prepare everything up to that point and let the person take those steps. When they want you to read their filed returns on the portal, ask them to sign in themselves, so that passwords and OTPs stay with them.
 7. **Protect their data.** Tax documents carry PAN, account numbers and income. Keep identifiers out of web searches and URLs, and send a document to an outside service only after the person agrees. The rules check needs network calls only to the official addresses in the registry and to the web archive for those same addresses. Mask identifiers in everything you write, showing the last four characters at most. Write files only in a folder the person has agreed to.
 8. **Be sure of today's date, in India time.** The scheme has a closing date, so a wrong date gives a wrong answer. Take the date from the system clock or from your environment, tell the person which date you used, and ask them when you have no reliable source.
@@ -72,7 +72,7 @@ The commands below show script paths relative to this skill's folder. Run them f
 
 ### Step 1. Set expectations and get the date
 
-Tell the person in a few lines what you will do, what you will ask for, and what stays with them: the decision, and the submission and payment if they go ahead. Explain that the output is a review brief for their CA.
+Start with what the person wants to check. Explain which records would help compare their foreign holdings or income with their return. They choose whether to declare and handle any submission and payment themselves.
 
 Get today's date in India:
 
@@ -105,7 +105,7 @@ The first command takes a minute or two, prints one line per source and writes `
 
 The second command gives each rule a result. Add `--only` with the rule groups you need, for example `--only R1,R5,R7,R18`, to keep the output short.
 
-- `CONFIRMED`: the verifier found the quoted words. Before applying a rule, read the cited passage in context, check the source status and reconcile each rate, fee, limit, date and unit with the supporting text. An unsupported figure stays open for the CA and must be omitted from the calculation.
+- `CONFIRMED`: the verifier found the quoted words. Before applying a rule, read the cited passage in context, check the source status and reconcile each rate, fee, limit, date and unit with the supporting text. If a figure lacks support, flag it as unresolved and leave it out of the calculation.
 - `READ THE SOURCE`: a quotation or a stored figure needs review. Open the document at the place `references/rule-map.md` names, read the passage and apply the official words. Where they differ from the snapshot, report the rule as changed.
 - `PARTLY CONFIRMED`: some evidence is available. State which proposition each located passage supports. Leave any conclusion or figure that depends on missing evidence open.
 - `NOT CHECKED`: none of the rule's documents is on disk. Label the rule snapshot only.
@@ -144,7 +144,7 @@ Build the facts tables defined in `references/questionnaire.md`: T1 Asset regist
 
 ### Step 8. Prepare the preliminary finding
 
-Follow `references/decision-flow.md`. It ends in one of five preliminary findings to discuss with the CA:
+Follow `references/decision-flow.md` to choose the preliminary finding that fits the evidence:
 
 - NO GAP FOUND
 - SCHEME NOT AVAILABLE
@@ -156,7 +156,7 @@ Use `scripts/amounts.py` for every conversion, total and amount, and `scripts/du
 
 ### Step 9. Report
 
-Use `references/report-template.md`. Lead with the preliminary finding, the affected years, and the question the CA should decide. Show the evidence behind each. Offer to save the report as `fast-ds-check-report.md` in the working folder.
+Use `references/report-template.md`. Lead with what the check found and whether a declaration may be worth considering. Name the return and supporting record behind each material gap. If a missing fact affects the choice, explain how it would change the result. Offer to save the report as `fast-ds-check-report.md` in the working folder.
 
 For the table of rules in the report, let the check write the rows, so that no quote is retyped:
 
@@ -289,7 +289,7 @@ Add the closing date from R1.6 with its status, so that the person knows how lon
 | QA5 | Were you non-resident, or resident but not ordinarily resident, in any year in which you acquired a foreign asset or earned foreign income? | R5 has its own entry for assets bought from income earned abroad by a non-resident. Form 1 asks for the status in the year of acquisition or earning, and for passport details in some cases (R26). | Status beside each asset and income item. The person enters any passport details on the portal, so leave them uncollected. |
 | QA6 | Are you a citizen of India? If you are a citizen of another country, were you in India on a business, employment or student visa? | The return form carries a note for that case on assets acquired while non-resident (R25.6). | Citizenship, and the kind of visa by year. |
 
-Take the status from the filed return and clarify whether “resident” means ordinarily resident or not ordinarily resident. Use R3.18 to R3.29 for the published guidance and R25.53 for income chargeability. Where no return exists or the claimed status is in doubt, record the travel dates and the status question for the CA.
+Take the status from the filed return and clarify whether “resident” means ordinarily resident or not ordinarily resident. Use R3.18 to R3.29 for the published guidance and R25.53 for income chargeability. Where no return exists or the claimed status is in doubt, record the travel dates and which year’s status still needs confirmation.
 
 ## 4. Block B - Foreign assets
 
@@ -315,7 +315,7 @@ Prompts for "any other asset", since people forget these: an insurance or annuit
 | Id | Ask | Why | Record |
 |---|---|---|---|
 | QC1 | What income came from outside India in each year: dividends, interest, gains on a sale, rent, salary or fees for work abroad, pension, anything else? | R5 defines undisclosed foreign income, and Form 1 lists income apart from assets (R26). | One T3 row per type, year, country and source asset, with the amount in the foreign currency. |
-| QC2 | Where did the income first reach you and where did it arise? What was your residential status that year? If you were resident but not ordinarily resident, did the income come from a business controlled in India or a profession set up in India? | R25.53 governs the scope of total income. R3 and R5 separately govern scheme eligibility. | Year, status, place of receipt and accrual, evidence for any India connection and any tax question for the CA. |
+| QC2 | Where did the income first reach you and where did it arise? What was your residential status that year? If you were resident but not ordinarily resident, did the income come from a business controlled in India or a profession set up in India? | R25.53 governs the scope of total income. R3 and R5 separately govern scheme eligibility. | Year, status, place of receipt and accrual, evidence for any India connection and any unresolved tax question. |
 | QC3 | Was it included in your Indian return for that year? In which schedule, and for what amount? | R5 turns on whether the income was offered to tax. | Yes, no or part, with the schedule and the amount shown. |
 | QC4 | Was foreign tax taken from it, and did you claim credit for that tax in India? | R22 says how the scheme treats foreign tax credit. | Foreign tax per item, and whether credit was claimed in the return. |
 | QC5 | Was the income credited as cash, used to buy more units, or transferred elsewhere? | R17.1 and R17.11 distinguish the original funding from later interest and new purchases. | Destination, amount, purchase dates, newly acquired units and the asset id where applicable. |
@@ -396,7 +396,7 @@ Build these in step 7 and show them to the person for confirmation. Rules for ev
 |---|---|---|
 | **T1 Asset register** | Asset | Asset id (AS1, AS2 and so on). Type, in the words of R8 (QB1). Description: issuer or nature, institution, country, masked reference. Currency. Acquired: dates and mode (QB3, QB7). Disposed: date, manner and proceeds, or "still held". Holders by role with shares, and the person's own role (QB4 to QB6). Source of funds with amounts (Block E). Links: asset ids that funded it or were funded by it, and income reinvested in it. |
 | **T2 Reporting grid** | Asset and year | Year. Asset id. Held in the reporting period recorded for R25: yes, no or part. Residential status for the year. Return: form, kind, filing date, or "none". Whether that form carried the foreign-asset schedule. Answer to the foreign-asset question, as printed. What the return showed, as one of: shown and matches; shown with differences; not shown; no schedule in that form; no return filed. Differences: table used, values and dates shown, set against the records. |
-| **T3 Foreign income grid** | Income item and year | Year, type, country and source asset. Amount, currency and date. Residential status, place of receipt and accrual, India connection and chargeability under R25.53 or the point for the CA. Amount included in the return and its schedule. Foreign tax and any credit. Record cash interest separately from new purchases funded by income. |
+| **T3 Foreign income grid** | Income item and year | Year, type, country and source asset. Amount, currency and date. Residential status, place of receipt and accrual, India connection and chargeability under R25.53 or the question that still needs to be settled. Amount included in the return and its schedule. Foreign tax and any credit. Record cash interest separately from new purchases funded by income. |
 | **T4 Values, part 1** | Asset | For the valuation under R8. Asset id and type. Cost of each lot, with date and currency. Valuation-date inputs: the figures R8 names for this type, each with its date. Transfer details for an asset disposed of before the valuation date: date, price, or value on that date. Reductions: amounts moved into another asset (R8, R17), with the linked asset id. The person's share of a joint holding. |
 | **T4 Values, part 2** | Asset and period | For R18, and for comparison with the return. Asset id and type. Period, and the rule that defines it. Highest value, with date. Closing value, with date. Cost to the end of the period. |
 | **Open items** | Missing or doubtful fact | What is missing or in doubt. The table cell and the rule it affects. The record or the person that would settle it. Status: open, or resolved with the date. |
@@ -436,7 +436,7 @@ Ask the person to confirm the facts tables, because most wrong verdicts start fr
 
 Treat each rule by its status:
 
-- **Quote matched.** Read the passage in context. Check that its conditions fit the case and that each figure and unit used in a calculation has support. Review values flagged by the verifier against the official text. Keep an unsupported figure out of the calculation and carry its effect on the result into the CA brief.
+- **Quote matched.** Read the passage in context. Check that its conditions fit the case and that each figure and unit used in a calculation has support. Review values flagged by the verifier against the official text. Keep an unsupported figure out of the calculation and explain how that missing figure affects the result.
 - **Snapshot only**: apply the snapshot, say so, give the snapshot date, and give the person the official link to open so they can check the rule themselves. Section 5 caps the confidence.
 - **Changed**, or the check could not find its quote: re-read the rule in the official document, with `rule-map.md` as the guide. Apply the official words. Where they differ from the snapshot, tell the person what changed and redo any step that used the old words.
 - **Outside the snapshot**: when the facts need a rule the snapshot does not hold, read it from the source with `rule-map.md`.
@@ -481,8 +481,8 @@ If R25 is not verified, use the words of the reporting-penalty sections recorded
 Uses: T1, T2, T3, Block A, Block D, R25, R20, R4, R1, R19.
 
 1. **Years and residential status.** List every year with a foreign holding or income. For each year, record the residential status claimed and two separate findings: whether Schedule FA applied to the holding (R25.4 to R25.6) and whether the income could be chargeable in India (R25.53). A Schedule FA exemption leaves the income check open. Ask for the distinction between ordinarily resident and not ordinarily resident when the return or answer only says resident. Record unsettled status or chargeability as an open item.
-2. **Assets.** Where Schedule FA applied, match each holding, including a sold or closed holding, to the period printed in the applicable table and compare it with the rows filed. Check the return's general foreign question against its own period (R25.3 and R25.12 to R25.15). A difference between the two periods can explain a Yes answer alongside an empty table. Record any form-completion question for the CA separately. Count an omitted asset only with evidence it belonged in the relevant table for that period. For earlier years look at the filed form or the official form for that year. If the applicable period cannot be established and changes the result, record it as unresolved.
-3. **Income.** Check every T3 income item across all listed years, including years without a Schedule FA duty. Determine year, place of first receipt and accrual, residential status and whether the circumstances in R25.53 apply. For a resident who was not ordinarily resident, ask whether the income came from a business controlled in India or a profession set up in India. Compare the chargeable income with what the return included. Where the evidence or applicable tax treatment is incomplete, identify the precise question for the CA.
+2. **Assets.** Where Schedule FA applied, match each holding, including a sold or closed holding, to the period printed in the applicable table and compare it with the rows filed. Check the return's general foreign question against its own period (R25.3 and R25.12 to R25.15). A difference between the two periods can explain a Yes answer alongside an empty table. Record any open question about completing the form separately. Count an omitted asset only with evidence it belonged in the relevant table for that period. For earlier years look at the filed form or the official form for that year. If the applicable period cannot be established and changes the result, record it as unresolved.
+3. **Income.** Check every T3 income item across all listed years, including years without a Schedule FA duty. Determine year, place of first receipt and accrual, residential status and whether the circumstances in R25.53 apply. For a resident who was not ordinarily resident, ask whether the income came from a business controlled in India or a profession set up in India. Compare the chargeable income with what the return included. Where the evidence or applicable tax treatment is incomplete, identify the tax question that still needs an answer.
 4. **Name each gap** with one of these types:
    - *Asset left out*: held in the period and absent from the schedule.
    - *Wrong or partial particulars*: shown in the schedule, but in the wrong table or with a wrong value, date or quantity. Read what R4 and R5 say before you treat this as a ground. If the texts do not address it, record "silent".
@@ -513,7 +513,7 @@ When a gate fails for every item, the verdict is SCHEME NOT AVAILABLE. Name the 
 
 When a value cannot be worked out in the run, because a rate, an index or a valuer's figure is missing, record it as "not worked out" and name the missing input. Where a limit depends on it, show the figure at which the limit would be crossed, so that the person can see how close the case is. `scripts/amounts.py total` prints the gap to the limit in rupees, and `scripts/amounts.py convert` turns that gap into the foreign currency. A limit that cannot be tested leaves scheme eligibility and pricing open for the affected items. Continue to step F to assess any independent route whose conditions are known.
 
-If a gate remains unresolved, mark that scheme question CANNOT CONCLUDE YET and still check the other routes. An independently established revision route remains available for the CA brief when the information missing affects only the optional scheme calculation.
+If a gate remains unresolved, mark that scheme question CANNOT CONCLUDE YET and still check the other routes. Show an independently established revision route even when the optional scheme calculation still needs more information.
 
 ### Step D. Which category
 
@@ -523,7 +523,7 @@ Uses: R5, R7, R8, R15, R17, R24, Block E.
 2. Place each item in a category using the Act's words (R5). Quote the entry of the Table you rely on. If a source of funds fits neither entry in so many words, such as a loan, read R5.11 to R5.14 and R3.11 first, which record how the FAQs place some of these cases. Where only an FAQ places the item, quote it beside the Act's words and mark the category as FAQ wording. Where nothing places it, say that the text is silent and add it to the Open items list.
 3. **Mixed source.** R17 covers an asset bought partly from untaxed money. Follow its words. Do not split an asset between categories on your own reasoning.
 4. **Income from an explained asset.** The asset and its untaxed income can sit in different categories. R17.6 has the official example.
-5. **Credited interest and new purchases.** For the Q.68 facts, treat deposits from post-tax funds as explained, record the resident-year interest separately and assess the revised-return route in R19.1 to R19.8. A credit of interest alone supplies no basis for a whole-account Category A calculation. For dividends or interest used to buy new securities, trace each purchase and its funding. Apply R17.1 to the particular asset bought with mixed funds if the facts fit Q.70. Keep genuinely untraceable acquisitions open for the CA.
+5. **Credited interest and new purchases.** For the Q.68 facts, treat deposits from post-tax funds as explained, record the resident-year interest separately and assess the revised-return route in R19.1 to R19.8. A credit of interest alone supplies no basis for a whole-account Category A calculation. For dividends or interest used to buy new securities, trace each purchase and its funding. Apply R17.1 to the particular asset bought with mixed funds if the facts fit Q.70. List any acquisition whose funding remains unclear and the records needed to trace it.
 6. **Both categories in one case.** Take from R15 and R17 whether one form carries both, and whether an asset declared in one category needs a second entry in the other.
 7. **How many times the amount is paid.** R7, R15 and R17 say how the amount applies across several assets and several years. Use those words. Multiplying by assets or by years without them gives a wrong cost.
 8. **Gifts, inheritance, heirs.** Use the cost that R8 gives for an asset received this way, and R24 for who may declare.
@@ -576,11 +576,11 @@ Apply these rules in order and take the first that fits.
 2. **CANNOT CONCLUDE YET.** Something is missing that could change which of the other labels applies: a deciding fact is "not known" or "not yet asked", a deciding rule is not verified, a gate is unsettled because the sources differ, or the texts are silent on whether the only gap is a ground. Name the missing item and what would settle it. Then say where the facts point so far, in the form "this leads to [label] if [fact or reading], and to [label] if [the other]", so the person can see what turns on the missing item. Give no confidence level with this label. Facts that the person gave clearly and has not yet confirmed do not block a verdict. Give it "on the facts as stated", and list the confirmation under open items.
 3. **SCHEME NOT AVAILABLE.** A gap exists and a gate in step C failed for every gap. Name the gate, quote the rule, and set out what step F found. When the window is the only gate that failed, say so beside the label and lead with what step F found, because that is what the person can still act on.
 4. **ANOTHER ROUTE MAY COVER IT.** The official texts expressly support an alternative on the known facts for each gap. If only the optional scheme price or limit is unresolved, label that figure or gate separately. Name what it addresses. For a reporting-penalty exception, describe any outstanding reporting duty and any separate income issue. Present the optional scheme terms alongside it.
-5. **DECLARATION INDICATED.** An established gap meets the scheme gates and the review found no other applicable route for that gap. Explain why the scheme merits discussion with the CA and what a declaration would cover. Its availability leaves the filing decision with the person and their CA.
+5. **DECLARATION INDICATED.** An established gap meets the scheme gates and the review found no other applicable route for that gap. Explain why the scheme may fit this gap and what a declaration would cover. The person decides whether to file.
 
 How to read these rules:
 
-- State what each route addresses. Reporting-penalty relief concerns specified consequences of a reporting lapse. Include the outstanding reporting duty and any taxable income in the CA brief. An ordinary correction does not itself incur the scheme fee. Where the facts match R19.1 to R19.8, lead with the revision route and show the scheme as an election.
+- State what each route addresses. Reporting-penalty relief concerns specified consequences of a reporting lapse. Identify the outstanding reporting duty and any taxable income in the findings. An ordinary correction does not itself incur the scheme fee. Where the facts match R19.1 to R19.8, lead with the revision route and show the scheme as an election.
 - Use the applicable statute for asset coverage. Reserve “sources differ” for conflicting instructions on the same facts. An FAQ answering a bank-account question does not restrict a statutory test for other movable assets. State a measurement or timing question when it could change the outcome.
 - If only some items are settled, report their findings individually. Use CANNOT CONCLUDE YET for the overall brief whenever a remaining fact or legal question could change its conclusion. If a settled gap independently supports discussing a declaration, identify that gap and describe the open items separately.
 - When a gate failed for some items only, choose the label from the items that passed and list the others under it with the gate quoted.
@@ -596,7 +596,7 @@ This section applies to the category limits (R6, R7) and to the threshold in the
 2. Work out the value under each reading with `scripts/amounts.py`. Keep full precision until the comparison.
 3. Show a small table: the reading, the value with its currency, and the side of the line it falls on.
 4. If every reading falls on the same side, state the result.
-5. If a genuine unresolved measurement issue puts the same item on different sides, show the inputs and outcomes. If this changes the applicable route or scheme eligibility, mark that item CANNOT CONCLUDE YET and state the question for the CA.
+5. If a genuine unresolved measurement issue puts the same item on different sides, show the inputs and outcomes. If this changes the applicable route or scheme eligibility, mark that item CANNOT CONCLUDE YET and explain which measurement would settle the question.
 
 Read what the tolerance in R13 applies to before you use it. Treat it as headroom over a limit only if its words say so.
 
@@ -668,9 +668,9 @@ Step G  gaps no other route reaches: [list]  ->  [VERDICT LABEL]
 
 # Report template
 
-Give two outputs at the end of a check: a short summary in the chat, and a review brief the person can take to their chartered accountant (CA). Offer to save the full report as `fast-ds-check-report.md` in the working folder (`fast-ds-check-work/`), and write the file only after the person agrees.
+Give the person a short answer in the chat. For a case with a possible gap, include a report showing the returns checked, what the supporting records say and which filing options fit the facts. Offer to save it as `fast-ds-check-report.md` in the working folder (`fast-ds-check-work/`) and write the file only after the person agrees.
 
-Keep the section numbers and headings of the full report as they are. A professional who has read one of these reports can then find things quickly in the next.
+Use the section numbers and headings below for the full report so the reader can follow its references.
 
 ## Contents
 
@@ -682,7 +682,7 @@ Keep the section numbers and headings of the full report as they are. A professi
 ## 1. Formatting rules
 
 - Match the length to the case. A person with nothing foreign gets the short form in section 3 and nothing more unless they ask. The full report is for a case with a gap, or one that could have a gap.
-- Lead with the answer. Introduce the label as a preliminary finding for CA review. Name the affected return and the question the evidence raises.
+- Lead with the preliminary finding. Tell the person which year and item it concerns, whether FAST-DS may apply, and what supports that conclusion.
 - Use plain words. Explain a term the first time it appears, for example "Schedule FA, the part of the return that lists foreign assets".
 - Give every amount with its currency. Show every conversion with the rate as published, both currency units, the number of units it prices, its date and its source. For a rate that was looked up during the run, add the address, the date it was read and who read it. Where the documents leave two readings of the cost, give the range and the reading behind each end.
 - Keep quotes short and exact, inside quotation marks, each with its source id and locator. Put your own summary outside the quotation marks.
@@ -700,15 +700,15 @@ Keep the section numbers and headings of the full report as they are. A professi
 
 ## 2. Wording for each verdict
 
-Use the label exactly as written and describe it as a preliminary finding. Open the bottom line with a sentence built on the model for that label, and fill it only with figures from the rules sheet and the facts tables.
+Use the label exactly as written and describe it as a preliminary finding. Adapt the matching sentence below to the evidence actually supplied. If the person described a holding or return from memory, attribute it to their answers. Use figures from the rules sheet and the facts tables.
 
 | Label | Model sentence |
 |---|---|
-| NO GAP FOUND | "On the facts you confirmed, your returns for [years] showed the foreign assets and income you had, so the official documents leave nothing for you to declare under the scheme." |
-| SCHEME NOT AVAILABLE | "A gap exists for [items and years], and the scheme is closed to it because [gate], in the words of [source and locator]: '[quote]'; section 6 shows what the official documents provide outside the scheme." |
-| DECLARATION INDICATED | "A gap exists for [items and years], the scheme is open to it until [date], and the routes we checked leave [specific gap] open. Ask your CA whether a declaration is appropriate. Its estimated cost on these facts is [amount with currency, range with basis, or missing input]." |
-| ANOTHER ROUTE MAY COVER IT | "A gap exists for [items and years], and the official text on [route] appears to reach all of it at [cost], while the scheme stays open to you until [date] at [amount with currency] if you prefer the cover it gives." |
-| CANNOT CONCLUDE YET | "A verdict is not possible yet because [missing fact, source or rule], and [action] would settle it. So far the facts lead to [label] if [fact or reading], and to [label] if [the other]." |
+| NO GAP FOUND | "For [items and years], [what the supporting records show] matches [what the return reported or what the reporting rule required]. The check found no gap to address through FAST-DS for those items." |
+| SCHEME NOT AVAILABLE | "The check found [gap] for [year]. FAST-DS is unavailable for this item because [reason under the cited rule]. [Other option supported by the sources, or question still open]." |
+| DECLARATION INDICATED | "Your records show [gap] for [year]. A voluntary FAST-DS declaration is worth considering because it would cover [specific item] and the other routes we checked leave [issue] open. [Supported cost and deadline, or what is still needed to estimate the cost]." |
+| ANOTHER ROUTE MAY COVER IT | "Your records show [gap] for [year]. Under [source], [route] could address [specific issue]. [State what it leaves open and how it compares with a FAST-DS declaration, identifying any unresolved eligibility or cost]." |
+| CANNOT CONCLUDE YET | "[Missing fact, document or rule] would change whether FAST-DS applies. If [first possibility], [finding]. If [other possibility], [finding]. [Specific record or source] would settle this." |
 
 When the person had nothing foreign at all, the first model becomes: "You told me you had no asset, account or income outside India in any year, so the scheme has nothing to apply to." If a material screening answer is missing, ask for it. Use CANNOT CONCLUDE YET when giving a finding before it is answered.
 
@@ -721,13 +721,13 @@ When the person had nothing foreign at all, the first model becomes: "You told m
 [The model sentence for nothing foreign. It rests on your answers, because no record was checked.]
 - The scheme's window: [closing date from R1, with its status and the days left].
 - [If a message from the department started this: what kind of message it is, and where the person can see the foreign information the department holds about them.]
-If you recall an account, shares from an employer or anything else abroad, run the check again. You can share this screening result with your CA.
+If you later find an overseas account, employer shares or foreign income, run the check again with those details.
 ```
 
 **Standard form, for every other case.** About twelve lines for a simple case, and more where there are several gaps or two readings of the cost. Drop a line that does not apply. Write CANNOT CONCLUDE YET without the confidence bracket, because its model sentence already says where the facts point.
 
 ```
-**Preliminary finding for your CA: [VERDICT LABEL]** (confidence: [high, medium or low])
+Preliminary finding: **[VERDICT LABEL]** (confidence: [high, medium or low])
 [Model sentence for the label. One more sentence with the main reason.]
 - Gap: [assets or income, and the years]
 - Scheme: [open until date, days left; or closed on date; or not available, with the gate]
@@ -736,8 +736,8 @@ If you recall an account, shares from an employer or anything else abroad, run t
 - Sources: [retrieval method and date for material quotes; rules or figures still to verify]
 - Messages and proceedings: [any notice, message or proceeding the person reported, or drop the line]
 - Open items: [facts not known, not yet asked or self-declared, or "none"]
-- For your CA: [a specific filing or correction question, the affected year and the record to check]
-Based on [official documents read on run date, India time; or the rules snapshot dated date, not re-checked in this chat]. Take this brief and the listed records to your CA to agree on the next step.
+- Next step: [the record to check or the filing option to consider for the affected year]
+Based on [official documents read on run date, India time; or the rules snapshot dated date, not re-checked in this chat].
 ```
 
 **Claims the person brought.** When the person quotes an article, a message, an adviser or another AI answer, add one line for each claim under the summary. This block sits outside the twelve lines, so a reply that carries it can run longer. Keep each line to the claim, the official words and the result.
@@ -754,11 +754,11 @@ Results mean the following. "Matches": the official words say the same thing. "D
 Replace every placeholder in square brackets. Add rows as needed.
 
 ```markdown
-# FAST-DS review brief for your CA
+# FAST-DS Check
 
 Prepared on [run date, India time], from [official documents read on that date; or the rules snapshot dated date, not re-checked in this run] and facts you [confirmed on date; or gave in your message, not yet confirmed].
 
-## 1. Preliminary finding for CA review
+## 1. What the check found
 
 **[VERDICT LABEL]** - confidence [high, medium or low], because [one or two reasons]. [For CANNOT CONCLUDE YET, write the label alone.]
 
@@ -856,17 +856,16 @@ Working (keep the command and the input, working and result lines of each output
 - Rules that are snapshot only or not verified: [R-id, and the official link to check]
 - Points where the sources differ or are silent: [point, with the quotes]
 
-## 10. Questions and records for your CA
+## 10. Your next steps
 
 - Read the official page for the scheme: [link for S1 from the registry].
 - If you choose to declare: [where Form 1 sits on the portal, from S4], [last date], [records to keep ready]. Submitting the form, e-verifying it and paying are steps you take yourself, because a declaration is final once made (R12).
 - If you choose another route: [what it involves, and its last date].
-- Questions for the CA: [one to three questions arising from this case. Give the affected year, the route or figure to check and the evidence needed to settle it].
-- Records to bring: [specific return, statement, payslip or notice and the relevant schedule or page from section 3].
+- [If useful, identify the year and the specific return schedule, statement page or calculation the person can share with their chartered accountant (CA) to confirm a filing decision. Omit this line when there is nothing to confirm.]
 
 ## 11. Notice
 
-This brief uses [official documents read on date or the rules snapshot dated date] and the records listed above. The scheme is voluntary. Review the findings and unresolved questions with your CA before choosing a filing route or making a payment.
+This preliminary finding uses [official documents read on date or the rules snapshot dated date] and the records listed above. A declaration under the scheme is voluntary.
 ```
 
 ---
@@ -949,7 +948,7 @@ Look in this order:
 
 1. **The opening part.** Form name, assessment year, the kind of return and the provision it was filed under, the filing date, and the residential status.
 2. **The foreign-asset question.** Find the question in the filed form. For the ITR-2 and ITR-3 in R25.3 it sits in Part B–TTI. Record the answer and the period it asks about.
-3. **Schedule FA.** Read the period in each table heading, including empty tables. Compare holdings within that period with what was reported. Record the table, country, institution, dates and values. If the answer to the foreign-asset question looks inconsistent, compare the two printed periods and the person's other holdings or income. A holding acquired after the table's closing date cannot establish a missing row in that table. Record any separate form-completion question for the CA.
+3. **Schedule FA.** Read the period in each table heading, including empty tables. Compare holdings within that period with what was reported. Record the table, country, institution, dates and values. If the answer to the foreign-asset question looks inconsistent, compare the two printed periods and the person's other holdings or income. A holding acquired after the table's closing date cannot establish a missing row in that table. Record any question about completing the form separately from a missing holding.
 4. **Schedule FSI and Schedule TR.** These show foreign income by country, the foreign tax paid and the relief claimed.
 5. **The income schedules.** Foreign dividends and interest appear under income from other sources, gains under capital gains, and salary items under salary. Compare the figures with the foreign institution's records.
 6. **The assets and liabilities schedule.** S13 mentions it for foreign assets. Note what it shows. R25 says which schedule the reporting rule looks at.

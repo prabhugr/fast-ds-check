@@ -1,16 +1,16 @@
-# ![FAST-DS review brief for your CA](assets/fast-ds-banner.svg)
+# ![FAST-DS Check](assets/fast-ds-banner.svg)
 
-Use this skill to prepare for a conversation with your chartered accountant (CA) about India’s Foreign Assets of Small Taxpayers - Disclosure Scheme, 2026 (FAST-DS, also called FADS). It compares foreign holdings and income with your filed Indian returns. Your brief shows the years and schedules checked, the evidence for each possible gap and the questions your CA needs to resolve.
+FAST-DS Check helps you work out whether India’s voluntary foreign asset disclosure scheme (FAST-DS 2026) may apply to you. If you received shares from an overseas employer, for example, it compares your stock plan statement with your filed Indian income tax return to see whether you reported the shares and any dividends.
 
-The brief links each material rule to its government source and shows when the quoted passage was checked. Your CA can check each estimate against the supporting record, valuation basis and exchange rate.
+The report shows which years have a possible gap and which filing options fit your circumstances. It cites the relevant return entries, supporting statements and official guidance so your chartered accountant (CA) can verify the findings and help you decide whether to file.
 
 > **Dates.** The rules in this repository were taken from the official documents on 25 December 2026. On that day the official portal showed the Form 1 window closing on 31 December 2026. See the [e-filing portal home page](https://www.incometax.gov.in/iec/foportal/) for the current position.
 
-> Take the brief and supporting records to your CA. Ask which items need correcting, whether FAST-DS applies to your circumstances and what to do before the relevant deadline. This independent open-source project has no government affiliation and gives no tax or legal advice. An AI assistant can misread a document or a rule, so check the quoted words at the official links before you act.
+This independent open-source project has no government affiliation and gives no tax or legal advice.
 
 ## What it does
 
-Download [the single-file guide](single-file/fast-ds-check.md), attach it in your assistant's chat and type “Use this guide to prepare a FAST-DS review brief for my CA.” See [Install](#install) for other ways to use the skill.
+Download [the single-file guide](single-file/fast-ds-check.md), attach it in your assistant’s chat and ask, “Could FAST-DS apply to me? Help me check my returns.” See [Install](#install) for other ways to use the skill.
 
 Ask your assistant in your own words. For example:
 
@@ -20,11 +20,11 @@ Ask your assistant in your own words. For example:
 
 The assistant then works through these steps:
 
-1. It asks a few screening questions. A person with nothing abroad is done in a minute.
+1. It asks what foreign assets or income you had. If your answers rule out a reporting gap, the check ends there.
 2. It loads the rules and checks the quoted passages against the official documents.
 3. It takes your facts in whatever form you have them: your answers, pasted text, returns in PDF or JSON, statements, screenshots, or the portal in a session you have signed in to.
 4. It compares what you held with what your returns reported, year by year.
-5. It gives a preliminary finding, compares the routes and estimated costs, and lists specific questions to take to your CA.
+5. It explains whether FAST-DS appears to apply, what other routes may be available and which records could change the finding. When the facts support an estimate, it shows the cost and how it was calculated.
 
 The five preliminary findings are NO GAP FOUND, SCHEME NOT AVAILABLE, DECLARATION INDICATED, ANOTHER ROUTE MAY COVER IT and CANNOT CONCLUDE YET.
 
@@ -94,7 +94,7 @@ Many other assistants read `~/.agents/skills/` and `.agents/skills/` as well. Ch
 
 ### Any other assistant
 
-- **One file.** Attach [the single-file guide](single-file/fast-ds-check.md) and ask for a FAST-DS review brief for your CA. It includes core rules, entries referenced directly by the method, and every quotation for each included entry. The full library and helper scripts are in the repository.
+- **One file.** Attach [the single-file guide](single-file/fast-ds-check.md) and ask whether FAST-DS might apply to your holdings or income. It includes core rules, entries referenced directly by the method, and every quotation for each included entry. The full library and helper scripts are in the repository.
 - **The repository itself.** Clone it and start your assistant in the folder. `AGENTS.md` and `CLAUDE.md` at the top point the assistant to the skill.
 
 ## What you need
@@ -162,13 +162,13 @@ Rules change by notification. To update the rules file:
 
 Contributions are welcome under the same rules: official sources only, quotes word for word, no personal data.
 
-## Testing a brief
+## Testing the check
 
-The offline tests exercise the scripts, rule files and downloadable guide. To evaluate an assistant on a fictional return, run `python3 evals/check.py prompt 6` and give its output to a fresh session with the skill. Save the JSON answer and run `python3 evals/check.py score 6 answer.json`. Repeat for the other scored cases in `evals/evals.json`. The score checks the specified findings. Review the accompanying brief and citations separately.
+The offline tests exercise the scripts, rule files and downloadable guide. To evaluate an assistant on a fictional return, run `python3 evals/check.py prompt 6` and give its output to a fresh session with the skill. Save the JSON answer and run `python3 evals/check.py score 6 answer.json`. Repeat for the other scored cases in `evals/evals.json`. The score checks the specified findings. Review the accompanying explanation and citations separately.
 
 ## Limits
 
-- The skill covers the scheme, related Black Money Act provisions and the basics of Schedule FA. It uses the residential status given for each year. Ask your CA to confirm disputed status or tax treatment. Exchange-control rules, overseas tax law and reassessment under the Income-tax Act are outside its scope.
+- The skill covers the scheme, related Black Money Act provisions and the basics of Schedule FA. It uses the residential status given for each year and flags unsettled questions about status or tax treatment. Exchange-control rules, overseas tax law and reassessment under the Income-tax Act are outside its scope.
 - Where two official documents differ, or the text is silent, the skill says so and leaves the question open.
 - Assistants differ in what they can read and run. The report states how each rule was checked, so you can see how far to rely on it.
 - After the closing date the skill still tells you whether a gap exists and what the official documents say for a person who did not declare.

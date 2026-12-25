@@ -1,6 +1,6 @@
 {
   "name": "fast-ds-check",
-  "description": "Prepares a FAST-DS review brief for your chartered accountant from foreign holdings, filed Indian returns and official guidance. It highlights possible reporting gaps and questions to resolve.",
+  "description": "Compare foreign holdings and income with your filed Indian tax returns. FAST-DS Check shows possible reporting gaps by year and helps you assess whether a disclosure under FAST-DS 2026 may apply to you.",
   "version": "1.1.0",
   "author": {
     "name": "fast-ds-check contributors"

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="436" viewBox="0 0 1280 436" role="img" aria-labelledby="title description">
-  <title id="title">FAST-DS review brief for your CA</title>
+  <title id="title">FAST-DS Check</title>
   <desc id="description">A violet-framed pixel terminal. Cyan FAST-DS letters pulse twice beside a smiling purple calculator and a review sheet.</desc>
   <defs>
     <linearGradient id="case" x1="0" y1="0" x2=".08" y2="1">
@@ -62,7 +62,7 @@
         <use xlink:href="#logo" transform="translate(.45 .54)" fill="#151720" stroke="#d1c5e6" stroke-width=".108" stroke-linejoin="miter"/>
         <use xlink:href="#logo" class="ink"/>
       </g>
-      <text class="type" x="105" y="326" font-size="32" fill="#f5f0fb" letter-spacing="-.55">Foreign asset review brief for your CA</text>
+      <text class="type" x="105" y="326" font-size="32" fill="#f5f0fb" letter-spacing="-.55">Check for foreign asset reporting gaps</text>
       <path d="M102 350H788" fill="none" stroke="#484051" stroke-width="1"/>
       <g class="type" font-size="18.5" fill="#b2a5c2" letter-spacing=".15">
         <text x="105" y="383"><tspan fill="#9ee5ba">&gt;</tspan><tspan dx="12">Filed returns</tspan><tspan dx="13" fill="#766984">+</tspan><tspan dx="13">foreign holdings</tspan></text>

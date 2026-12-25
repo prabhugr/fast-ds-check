@@ -28,7 +28,7 @@ def prompt(case):
     for name in case["files"]:
         sections.append(name + "\n" + (FOLDER / name).read_text(encoding="utf-8"))
     sections.append(
-        "Return one JSON object. Include a short user-facing CA brief under "
+        "Return one JSON object. Explain the finding to the person in plain language under "
         "'brief' and your factual conclusions under the following fields. "
         "Use JSON numbers and booleans when requested.\n"
         + "\n".join(key + ": " + value for key, value in case["fields"].items())
@@ -41,7 +41,7 @@ def discrepancies(case, answer):
         return ["Response must be a JSON object."]
     issues = []
     if not isinstance(answer.get("brief"), str) or not answer["brief"].strip():
-        issues.append("Missing CA brief.")
+        issues.append("Missing finding summary.")
     for key, accepted in case["accepted"].items():
         if key not in answer:
             issues.append("Missing " + key)
