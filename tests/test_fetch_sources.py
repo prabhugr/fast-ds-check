@@ -106,6 +106,16 @@ class FetchTests(unittest.TestCase):
             self.assertEqual(entry["mode"], "failed")
             self.assertIn("sample words", entry["note"])
 
+    def test_blocked_news_page_is_excluded_from_pages_read(self):
+        source = {"id": "S2", "title": "Sample news", "url": "https://www.incometax.gov.in/news",
+                  "kind": "html", "expect": ["sample words"], "pages": {"last": 2, "query": "page={n}"}}
+        self.fetch.http_get = lambda url, timeout: (200, url, "text/html", SHELL if url.endswith("1") else PAGE)
+        with work_folder() as folder:
+            entry = self.fetch.fetch_document(source, folder, timeout=1, allow_archive=False)
+            self.assertEqual((entry["mode"], entry["pages_read"], entry["pages_expected"]), ("live", 2, 3))
+            with open(os.path.join(folder, entry["text_file"]), encoding="utf-8") as handle:
+                self.assertIn("page 1 could not be read", handle.read())
+
     def test_block_page_in_place_of_a_pdf_leads_to_the_second_address(self):
         def routes(url):
             if "incometaxindia" in url:

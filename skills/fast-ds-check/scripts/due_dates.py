@@ -20,6 +20,7 @@ Usage:
       --pay-months N --pay-anchor ANCHOR
       --further-months N --interest-percent-per-month P --part-month HOW
       [--form2-date YYYY-MM-DD] [--amount A] [--pay-date YYYY-MM-DD]
+      [--instalment YYYY-MM-DD=PRINCIPAL ...]
   Add --json for machine-readable output. Add --today YYYY-MM-DD to fix the day.
   Run any of them with --help for every argument.
 
@@ -102,6 +103,17 @@ def parse_number(text, name):
     if not re.match(r"^(\d+(\.\d*)?|\.\d+)$", cleaned):
         raise InputError("%s must be a plain number, zero or more, got %r" % (name, text))
     return Decimal(cleaned)
+
+
+def parse_instalment(text):
+    day, separator, principal = text.partition("=")
+    if not separator:
+        raise InputError("--instalment needs YYYY-MM-DD=PRINCIPAL")
+    paid = parse_date(day, "--instalment date")
+    amount = parse_number(principal, "--instalment principal")
+    if amount == 0:
+        raise InputError("--instalment principal must be positive")
+    return paid, amount
 
 
 # ----------------------------------------------------------------------------
@@ -312,7 +324,7 @@ def text_window(result):
 # schedule
 # ----------------------------------------------------------------------------
 
-def assess_payment(paid, received, normal_last, outer, opts):
+def assess_payment(paid, amount, received, normal_last, outer, opts):
     """Place an intended payment date in the timeline of one case."""
     entry = {"date": iso(paid)}
     if paid < received:
@@ -328,8 +340,8 @@ def assess_payment(paid, received, normal_last, outer, opts):
             "summary": "%s is in the normal payment period (on or before %s). No interest is computed."
                        % (iso(paid), iso(normal_last)),
         })
-        if opts["amount"] is not None:
-            entry.update({"interest": "0.00", "total_with_interest": money(opts["amount"])})
+        if amount is not None:
+            entry.update({"interest": "0.00", "interest_before_rounding": "0", "total_with_interest": money(amount)})
         return entry
     if paid > outer:
         entry.update({
@@ -349,13 +361,14 @@ def assess_payment(paid, received, normal_last, outer, opts):
         "summary": "%s is in the further period (after %s, on or before %s). Delay: %s. Months charged: %d (%s)."
                    % (iso(paid), iso(normal_last), iso(outer), delay_words, charged, part_phrase(opts["part_month"])),
     })
-    if opts["amount"] is not None:
-        interest = opts["amount"] * opts["interest_percent"] * charged / Decimal(100)
+    if amount is not None:
+        interest = amount * opts["interest_percent"] * charged / Decimal(100)
         entry.update({
             "interest": money(interest),
-            "total_with_interest": money(opts["amount"] + interest),
+            "interest_before_rounding": trim(interest),
+            "total_with_interest": money(amount + interest),
             "interest_working": "%s x %s / 100 x %d month(s) = %s"
-                                % (money(opts["amount"]), trim(opts["interest_percent"]), charged, money(interest)),
+                                % (money(amount), trim(opts["interest_percent"]), charged, money(interest)),
         })
     return entry
 
@@ -385,7 +398,17 @@ def build_case(name, label, received, opts, today):
         case["intimation_latest_date"] = iso(due)
         case["intimation_days_left"] = days_between(today, due)
     if opts["pay_date"]:
-        case["payment"] = assess_payment(opts["pay_date"], received, normal_last, outer, opts)
+        case["payment"] = assess_payment(opts["pay_date"], opts["amount"], received, normal_last, outer, opts)
+    if opts["instalments"]:
+        payments = []
+        for day, principal in opts["instalments"]:
+            payment = assess_payment(day, principal, received, normal_last, outer, opts)
+            payment["principal"] = trim(principal)
+            payments.append(payment)
+        case["instalments"] = payments
+        if all("interest_before_rounding" in payment for payment in payments):
+            total_interest = sum(Decimal(payment["interest_before_rounding"]) for payment in payments)
+            case["instalment_interest_total"] = money(total_interest)
     return case
 
 
@@ -394,6 +417,7 @@ def run_schedule(args):
     form2 = parse_date(args.form2_date, "--form2-date") if args.form2_date else None
     form3 = parse_date(args.form3_date, "--form3-date") if args.form3_date else None
     pay_date = parse_date(args.pay_date, "--pay-date") if args.pay_date else None
+    instalments = sorted(parse_instalment(value) for value in args.instalment or [])
     today_given = bool(args.today)
     today = parse_date(args.today, "--today") if today_given else india_today()[0]
     opts = {
@@ -406,6 +430,7 @@ def run_schedule(args):
         "part_month": args.part_month,
         "amount": parse_number(args.amount, "--amount") if args.amount is not None else None,
         "pay_date": pay_date,
+        "instalments": instalments,
         "intimation_by": args.intimation_by,
     }
     if form2 and form2 < form1:
@@ -414,6 +439,15 @@ def run_schedule(args):
         raise InputError("--pay-date is before --form1-date")
     if pay_date and form2 and pay_date < form2:
         raise InputError("--pay-date is before --form2-date")
+    unpaid = None
+    if instalments:
+        if opts["amount"] is None:
+            raise InputError("with --instalment, give --amount as the total principal in Form 2")
+        if instalments[0][0] < (form2 or form1):
+            raise InputError("an --instalment is before the order or declaration")
+        unpaid = opts["amount"] - sum(principal for _day, principal in instalments)
+        if unpaid < 0:
+            raise InputError("instalment principal exceeds the Form 2 amount")
     certificate_given = [args.certificate_months is not None, args.certificate_anchor is not None, form3 is not None]
     if any(certificate_given) and not all(certificate_given):
         raise InputError("--form3-date, --certificate-months and --certificate-anchor go together: give all three or none")
@@ -423,6 +457,8 @@ def run_schedule(args):
         raise InputError("--form3-date is before --form2-date")
     if form3 and pay_date and form3 < pay_date:
         raise InputError("--form3-date is before --pay-date for the payment it reports")
+    if form3 and instalments and form3 < instalments[-1][0]:
+        raise InputError("--form3-date is before the final --instalment")
 
     order_last, order_working = period_end(form1, opts["order_months"], opts["order_anchor"], "Form 1")
     notes = []
@@ -432,7 +468,7 @@ def run_schedule(args):
         if form2 > order_last:
             notes.append("The Form 2 date given is later than the latest date computed for the order (%s). "
                          "Check both dates against the documents." % iso(order_last))
-    else:
+    elif not form3:
         earliest = max(form1, today)
         if earliest <= order_last:
             cases.append(build_case(
@@ -453,17 +489,45 @@ def run_schedule(args):
                          "Ask the person to check the portal, and run this again with --form2-date." % iso(order_last))
 
     certificate = None
+    if unpaid:
+        notes.append("The entered instalments leave %s of the Form 2 principal unaccounted for." % money(unpaid))
+    if instalments:
+        notes.append("The total uses unrounded interest for each instalment, then rounds once to two decimal places "
+                     "for display. The Form 3 manual shows whole INR amounts and gives no rounding method. "
+                     "Check the portal figures against the challans (R14).")
+    elif pay_date and opts["amount"] is not None:
+        notes.append("The interest estimate assumes all the entered principal is paid on the stated date. "
+                     "For split payments, enter each principal and its date with --instalment.")
     if form3:
         months = parse_months(args.certificate_months, "--certificate-months")
-        last, working = period_end(form3, months, args.certificate_anchor, "the intimation in Form 3")
-        certificate = {
-            "form3_date": iso(form3),
-            "months": months,
-            "anchor": args.certificate_anchor,
-            "latest_date": iso(last),
-            "working": working,
-            "days_left": days_between(today, last),
-        }
+        if not form2:
+            notes.append("Form 4 date withheld. Supply the Form 2 receipt date to check the payment and intimation deadlines.")
+        else:
+            actual = cases[0]
+            last_intimation = actual.get("intimation_latest_date", actual["outer_limit"])
+            final_payment = instalments[-1][0] if instalments else pay_date
+            if final_payment and iso(final_payment) > actual["outer_limit"]:
+                notes.append("Form 4 date withheld. The final payment falls after the payment outer limit. "
+                             "Check the official order and portal status (R14).")
+            elif iso(form3) > last_intimation:
+                notes.append("Form 4 date withheld. The intimation falls after its computed deadline. "
+                             "Confirm the accepted Form 3 and the position with the authority (R14).")
+            elif unpaid:
+                notes.append("Form 4 date withheld. Reconcile full payment with Form 2 and the challans.")
+            else:
+                last, working = period_end(form3, months, args.certificate_anchor, "the intimation in Form 3")
+                certificate = {
+                    "form3_date": iso(form3),
+                    "months": months,
+                    "anchor": args.certificate_anchor,
+                    "latest_date": iso(last),
+                    "working": working,
+                    "days_left": days_between(today, last),
+                }
+                notes.append("The Form 4 date assumes full payment and an accepted, e-verified Form 3.")
+                if not instalments:
+                    notes.append("That date uses the Form 3 filing record. If you paid in parts, the earlier "
+                                 "amounts and dates are needed to check the total interest against the challans.")
     notes.extend(CLOSING_NOTE)
     return {
         "tool": "fast-ds-check due_dates.py schedule",
@@ -479,6 +543,7 @@ def run_schedule(args):
             "part_month": opts["part_month"],
             "amount": money(opts["amount"]) if opts["amount"] is not None else None,
             "pay_date": iso(pay_date) if pay_date else None,
+            "instalments": [{"date": iso(day), "principal": trim(principal)} for day, principal in instalments],
             "intimation_by": opts["intimation_by"],
             "today_india": iso(today),
             "today_source": "argument" if today_given else "system clock",
@@ -501,7 +566,7 @@ def text_schedule(result):
         ("Form 1 date", inputs["form1_date"]),
         ("Order in Form 2", "within %d month(s), %s"
          % (inputs["order_months"], anchor_phrase(inputs["order_anchor"], "Form 1"))),
-        ("Form 2 date", inputs["form2_date"] or "not given, so cases are shown"),
+        ("Form 2 date", inputs["form2_date"] or "not given"),
         ("Payment", "within %d month(s), %s"
          % (inputs["pay_months"], anchor_phrase(inputs["pay_anchor"], "the order in Form 2"))),
         ("Further period with interest", "%d month(s) after the normal last date" % inputs["further_months"]),
@@ -509,7 +574,8 @@ def text_schedule(result):
          % (inputs["interest_percent_per_month"], part_phrase(inputs["part_month"]))),
     ]
     if inputs["amount"] is not None:
-        rows.append(("Amount unpaid at the normal last date", inputs["amount"]))
+        label = "Total principal in Form 2" if inputs["instalments"] else "Principal for the payment date"
+        rows.append((label, inputs["amount"]))
     if inputs["pay_date"]:
         rows.append(("Intended payment date", inputs["pay_date"]))
     rows.append(("Today in India", "%s (from the %s)" % (inputs["today_india"], inputs["today_source"])))
@@ -534,9 +600,12 @@ def text_schedule(result):
             lines.append("  Intimation of payment in Form 3")
             lines.append("    Latest date   %s   (%s)"
                          % (case["intimation_latest_date"], days_phrase(case["intimation_days_left"])))
-        payment = case.get("payment")
-        if payment:
-            lines.append("  Intended payment")
+        payments = [case["payment"]] if "payment" in case else case.get("instalments", [])
+        for payment in payments:
+            if "principal" in payment:
+                lines.append("  Instalment: %s principal on %s" % (payment["principal"], payment["date"]))
+            else:
+                lines.append("  Intended payment")
             lines.append("    %s" % payment["summary"])
             if "interest" in payment:
                 if payment.get("interest_working"):
@@ -544,6 +613,8 @@ def text_schedule(result):
                 else:
                     lines.append("    Interest      %s" % payment["interest"])
                 lines.append("    Amount with interest  %s" % payment["total_with_interest"])
+        if "instalment_interest_total" in case:
+            lines.append("  Sum of interest estimates on listed instalments: %s" % case["instalment_interest_total"])
     certificate = result["certificate"]
     if certificate:
         lines.append("")
@@ -623,17 +694,20 @@ def build_parser():
                                "order and the date it was received, and the two fall in different months, run "
                                "both and plan on the earlier result.")
     schedule.add_argument("--amount", metavar="A",
-                          help="Amount from the order in Form 2 that is unpaid at the normal last date. "
-                               "Needed for an interest figure, together with --pay-date.")
-    schedule.add_argument("--pay-date", metavar="YYYY-MM-DD",
-                          help="An intended or actual payment date to place in the timeline. With --form3-date, "
-                               "use the final payment covered by that intimation, including payments in parts.")
+                          help="With --pay-date, the principal paid on that one date, excluding interest. "
+                               "With --instalment, the total principal in Form 2 including amounts paid on time.")
+    payments = schedule.add_mutually_exclusive_group()
+    payments.add_argument("--pay-date", metavar="YYYY-MM-DD",
+                          help="Date of a single payment. For payments on several dates, use --instalment instead.")
+    payments.add_argument("--instalment", action="append", metavar="YYYY-MM-DD=PRINCIPAL",
+                          help="Repeat for each payment, including on-time instalments. Enter principal only. "
+                               "Give --amount as the total principal in Form 2.")
     schedule.add_argument("--intimation-by", choices=INTIMATION_CHOICES, metavar="WHEN",
                           help="R14: the date by which the rules sheet says the intimation in Form 3 is due. "
                                "One of: %s." % ", ".join(INTIMATION_CHOICES))
     schedule.add_argument("--form3-date", metavar="YYYY-MM-DD",
-                          help="Date the intimation in Form 3 was submitted. Give it together with the two "
-                               "certificate arguments.")
+                          help="Date the accepted, e-verified Form 3 was filed after full payment. Give it "
+                               "together with the two certificate arguments and the actual Form 2 date.")
     schedule.add_argument("--certificate-months", metavar="N",
                           help="R14: months within which the order certifying payment (Form 4) is to issue.")
     schedule.add_argument("--certificate-anchor", choices=ANCHORS, metavar="ANCHOR",

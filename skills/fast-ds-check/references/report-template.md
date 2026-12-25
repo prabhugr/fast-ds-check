@@ -130,9 +130,9 @@ Reporting, income and values (from T2, T3 and T4):
 
 ## 4. The gap, year by year
 
-| Year | Asset or income | Gap type | Return form, kind and date furnished | Still open to revision |
+| Year | Asset or income | Gap type | Return form, kind and date furnished | Belated filing or revision available |
 |---|---|---|---|---|
-| [year] | [AS-id or income type] | [type from the decision flow] | [form, kind, date] | [yes, until date; no; or not verified] |
+| [year] | [AS-id or income type] | [type from the decision flow] | [form, kind and date, or no return filed] | [route and last date, closed, or not verified] |
 
 [Or one line: "No gap found in the years checked: [years]."]
 
@@ -169,7 +169,7 @@ Claims you asked about: [leave this part out when the person brought no claim]
 - Amount payable: [amount with currency].
 - Dates after Form 1: [each step with its date].
 - What a declaration gives: "[quote from R11]".
-- What stays final afterwards: "[quote from R12]". One form: "[quote from R15]". Items left out of the form: "[quote from R16]".
+- Payments and completed assessments: "[quote from R12]". Correcting Form 1: "[quote from R15.6 to R15.8]". Items left out of the form: "[quote from R16]".
 
 Working (keep the command and the input, working and result lines of each output, and leave the standing notes out):
 
@@ -191,7 +191,7 @@ Working (keep the command and the input, working and result lines of each output
 ## 10. Your next steps
 
 - Read the official page for the scheme: [link for S1 from the registry].
-- If you choose to declare: [where Form 1 sits on the portal, from S4], [last date], [records to keep ready]. Submitting the form, e-verifying it and paying are steps you take yourself, because a declaration is final once made (R12).
+- If you choose to declare: [where Form 1 sits on the portal, from S4], [last date], [records to keep ready]. You submit the form, e-verify it and make the payment yourself. If you find an error during the filing window, you can replace Form 1 before the department issues Form 2 (R15.6 to R15.8). Payments under the scheme are non-refundable (R12.3).
 - If you choose another route: [what it involves, and its last date].
 - [If useful, identify the year and the specific return schedule, statement page or calculation the person can share with their chartered accountant (CA) to confirm a filing decision. Omit this line when there is nothing to confirm.]
 

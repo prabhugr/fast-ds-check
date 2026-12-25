@@ -4,7 +4,7 @@ description: "Help someone check whether India’s voluntary FAST-DS 2026 disclo
 license: MIT
 compatibility: "Works in any assistant that can read these files. Web access lets it check the rules against the official sites. The helper scripts need Python 3.8 or later and use only the standard library. Checking quotes in PDF documents also needs pdftotext (Poppler) or pypdf, and about three quarters of the quotes sit in PDFs."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # FAST-DS Check
@@ -47,8 +47,8 @@ With no file system, skip the working folder, give the summary in the chat, and 
 3. **Gaps stay visible.** When you cannot read a rule in an official document during the run, say so next to the rule and let it lower your confidence. A confident guess here can cost someone a penalty or a needless payment.
 4. **The scheme is voluntary.** Describe what the documents provide, what each route covers and what it leaves open. Leave the choice to the person. Avoid wording such as "you must file".
 5. **Explain the finding.** Tell the person what their records show for each year and why the scheme may or may not fit. For any uncertainty that could change the finding, name the fact or document that would settle it.
-6. **The final steps belong to the person.** Submitting Form 1, e-verifying it and paying are the person's own legal acts, and R12 in the rules explains why they cannot be undone. Prepare everything up to that point and let the person take those steps. When they want you to read their filed returns on the portal, ask them to sign in themselves, so that passwords and OTPs stay with them.
-7. **Protect their data.** Tax documents carry PAN, account numbers and income. Keep identifiers out of web searches and URLs, and send a document to an outside service only after the person agrees. The rules check needs network calls only to the official addresses in the registry and to the web archive for those same addresses. Mask identifiers in everything you write, showing the last four characters at most. Write files only in a folder the person has agreed to.
+6. **The final steps belong to the person.** Prepare the worksheet and leave submission, e-verification and payment to the person. During the filing window, they can correct a defect in Form 1 by refiling before Form 2 is issued. The new Form 1 replaces the earlier one (R15.6 to R15.8). Payments under the scheme are non-refundable (R12.3). When they want you to read their filed returns on the portal, ask them to sign in themselves, so that passwords and OTPs stay with them.
+7. **Protect their data.** The person can start from memory. Before asking for a record in a hosted assistant, explain that the provider processes what they share. Ask only for the relevant entries with identifiers redacted. The person opens password-protected files on their own device and keeps passwords and one-time codes out of the chat and commands. Keep identifiers out of web searches and URLs, and send a document to an outside service only after the person agrees. The source downloader requests only public official documents and their archived copies. Mask identifiers in what you write, including evidence filenames and paths, showing at most the last four characters of any reference number. Write files only in a folder the person has agreed to.
 8. **Be sure of today's date, in India time.** The scheme has a closing date, so a wrong date gives a wrong answer. Take the date from the system clock or from your environment, tell the person which date you used, and ask them when you have no reliable source.
 9. **Stay inside the facts.** Record "not known" when the person does not know, and "not yet asked" for a point you still have to raise. Put both in the Open items list and let them lower your confidence.
 
@@ -99,7 +99,7 @@ The second command gives each rule a result. Add `--only` with the rule groups y
 - `NOT CHECKED`: none of the rule's documents is on disk. Label the rule snapshot only.
 - `NEW` under the news watch: a line on the official pages mentions the scheme and the snapshot does not list it. Read each such item before you rely on any date, amount or limit, because a later notification can change a rule without changing the older document.
 - `LATER` under the news watch: an item on the news page is dated on or after the snapshot date and does not name the scheme. Read the titles. A notification can move a date or an amount under a title that leaves the scheme's name out.
-- `NOT READ` under the news watch: that page was not fetched. Open it yourself, or say that newer items were not looked for there.
+- `SOURCE` gives the origin of each saved news page and its date when known. For `PARTIAL` or `NOT READ`, open the missing pages or state the gap in coverage. Use current official listings to check for an extension.
 
 When the quotes of one rule were confirmed in different ways, give the retrieval status and date of each material passage. Use the order of authority in `references/official-sources.md` to interpret them. The command ends with status 0 when every rule checked is confirmed, 1 when at least one is not, and 2 when it could not run.
 
@@ -111,7 +111,7 @@ The group files are long because they keep the official wording. Read the entrie
 
 ### Step 4. Check the window
 
-Compare today's date with the closing date in R1, and read S1, S2 and S12 for any later notification that changes it. The news watch in step 3 reads those three pages, so its output covers this when the check ran. Count the days left as the days after today up to and including the closing date.
+Compare today's date with the closing date in R1. Open the current portal banner (S1) and latest notifications (S2) to check for changes. S12 is one dated PIB release. For newer releases, follow the ministry's listing in `references/official-sources.md`. If only saved copies or incomplete listings are available, report the date and scope of the material you checked. Count the days left as the days after today up to and including the closing date.
 
 - **Open.** Give the closing date with its quote, and the number of days left.
 - **Closed, with no extension found.** Say so with the quote. Carry on with the check. The person still gains from knowing whether a gap exists and what the documents say for someone who did not declare (R18 to R21).
@@ -156,7 +156,7 @@ Use those rows as evidence of a text match. Review the cited location, legal rea
 
 ### Step 10. If the person chooses to declare
 
-Help them prepare. Use R26 and R14 in the rules, and read S4 and the Form 1 pages of S9 for the fields. Build a worksheet with one line per asset and income item, its value under R8 and R9, and the document that supports it. List the attachments the form asks for. Work out the dates that follow Form 1 with `scripts/due_dates.py`. Remind them of R11 (what a declaration covers), R12 (finality) and R15 (one form). Then hand over for the final steps in ground rule 6.
+Help them prepare. Use R26 and R14 in the rules, and read S4 and the Form 1 pages of S9 for the fields. Build a worksheet with one line per asset and income item, its value under R8 and R9, and the document that supports it. List the attachments the form asks for. Work out the dates that follow Form 1 with `scripts/due_dates.py`. Explain what the declaration covers (R11), the rules on refunds and completed assessments (R12), and when a corrected Form 1 can replace the first submission (R15.6 to R15.8). Leave the final steps to the person as set out in ground rule 6.
 
 ## Quick questions
 

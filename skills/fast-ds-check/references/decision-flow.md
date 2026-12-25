@@ -129,7 +129,7 @@ Uses: R6, R7, R11, R12, R13, R14, R15, R16, R22.
 Run this step for the items that passed every gate. Work out the amount for an item whose limit gate is undetermined as well, and mark it as depending on that limit. When the window is closed, skip the step and say so.
 
 1. Work out the amount payable for each category with `scripts/amounts.py`. Pass in the rates, the fee and the limits from the rules sheet. Run the script with `--help` first. Where step D left two readings, work out the amount under each and carry both into the report as a range.
-2. Work out the dates that follow Form 1 with `scripts/due_dates.py`. Pass in the periods recorded for R14, including the extra period, its interest and the outer limit.
+2. Work out the dates that follow Form 1 with `scripts/due_dates.py`. Use the periods and interest rules in R14. For split payments, repeat `--instalment YYYY-MM-DD=PRINCIPAL` for each dated payment, including any principal paid on time. Enter only the principal portion of each payment. Reconcile principal and interest with the challans and the amounts the portal shows. Use a Form 4 due date only after the portal has accepted the e-verified Form 3.
 3. Keep each command and its output. The report shows the working.
 4. Record in one line each: what a valid declaration gives and under which Acts (R11), finality (R12), invalidity and the valuation tolerance (R13), one form and refiling (R15), partial declarations (R16), and credit for foreign tax (R22). These lines fill the declaration row of the routes table.
 
@@ -147,11 +147,11 @@ Run this step for every gap, including a gap that failed a gate. These rules wor
    - What the relief switches off and what R20 leaves in place, such as tax and penalty on an unexplained asset or on untaxed income. See whether the proviso's words reach a gap that concerns income only.
    - Read R18.11 to R18.14 on the bank-account facts actually asked. Apply the statute’s coverage to qualifying shares and other movable assets. The FAQ gives no measurement method for shares. Record any uncertainty about valuation, timing or omitted income against the item it affects.
    - Where the statute does not say when the value is tested, use section 4 of this file.
-2. **Correcting the latest return (R19).** Record which assessment year can still be revised and until when (R19.7 read with R19.8), what it costs (R19.10, R19.11), and what the portal says about earlier years (R19.20). Compare the facts of the FAQ example with the person's facts: residency history, the years that have gaps, the type of gap, and the source of funds. The example speaks to its own facts. Say where the person's facts go beyond it, for instance gaps in earlier years that are closed to revision.
-3. **A late or updated return for an earlier year (R21).** See which kinds of return the reporting-penalty section lists (R21.1 to R21.6), and what the portal FAQs say about belated and updated returns (R21.11 to R21.20). If the kind the person filed, or could still file, is absent from those words, record "silent". An assumption that such a return cures a past omission has no support until the text says so.
+2. **Correcting a return already filed (R19).** Confirm that the person filed an original or belated return eligible for revision under R19.8. Record which assessment year can still be revised and until when (R19.7, R19.8), what it costs (R19.10, R19.11), and what the portal says about earlier years (R19.20). Compare the facts of the FAQ example with the person's facts: residency history, the years that have gaps, the type of gap, and the source of funds. Say where their facts go beyond the example, including earlier years that are closed to revision.
+3. **Belated and updated returns (R21).** Where no return was filed, check whether a first, belated return for that year is still available. Give its deadline, the effect of a completed assessment and its own late-filing fee (R21.11, R21.12). Check each earlier year separately (R19.20). For an updated return use R21.13 to R21.20. Distinguish what the return can report from its effect on a past default under the Black Money Act. Match the return type and timing to the relevant provision (R21.1 to R21.6) and identify any consequence the official texts leave open.
 4. **No action (R20).** Record what the statute provides: the tax, the penalties, the prosecution sections, and the verb used for the officer's power. Report these as the text and give no view on how likely they are.
 
-Then build the routes table, with one row for each of: declaration under the scheme, small-value relief, correcting the latest return, a late or updated return for an earlier year, and no action.
+Then build the routes table with rows for a scheme declaration, small-value relief, a revised return, a belated or updated return, and no action. Identify the applicable years and deadlines for each ordinary filing route.
 
 | Route | What the official text says it covers | What it leaves open | Cost | Last date | How explicit |
 |---|---|---|---|---|---|
@@ -174,7 +174,7 @@ How to read these rules:
 - State what each route addresses. Reporting-penalty relief concerns specified consequences of a reporting lapse. Identify the outstanding reporting duty and any taxable income in the findings. An ordinary correction does not itself incur the scheme fee. Where the facts match R19.1 to R19.8, lead with the revision route and show the scheme as an election.
 - Use the applicable statute for asset coverage. Reserve “sources differ” for conflicting instructions on the same facts. An FAQ answering a bank-account question does not restrict a statutory test for other movable assets. State a measurement or timing question when it could change the outcome.
 - If only some items are settled, report their findings individually. Use CANNOT CONCLUDE YET for the overall brief whenever a remaining fact or legal question could change its conclusion. If a settled gap independently supports discussing a declaration, identify that gap and describe the open items separately.
-- When a gate failed for some items only, choose the label from the items that passed and list the others under it with the gate quoted.
+- When a gate fails for only some items, choose the label from the others only if their eligibility is independently established. In a case with both categories where one total exceeds its ceiling, R6.10 and R7.9 leave the other category’s availability open. Show both totals and the limit each was tested against. Use CANNOT CONCLUDE YET for the remaining scheme question, identify any ordinary return route independently available, and ask the person to have the mixed case reviewed before relying on a filing cost.
 - Separate an undetermined gate from a failed one. Leave an unsettled item unpriced when its basis or value cannot be established.
 - A deciding rule that is snapshot only still supports a verdict. Say that the verdict rests on the snapshot, and cap the confidence under section 5.
 - "Indicated" describes the documents: they offer no other route that reaches every gap. The person still chooses.
@@ -225,7 +225,7 @@ Typical items are a fact (residential status in one year, the source of funds fo
 - Give no advice on selling, moving, closing or restructuring an asset to change the result.
 - Where an FAQ and a statute differ, quote both and leave the legal question open.
 - Keep the word "must" out of the verdict. The scheme is voluntary and the person chooses.
-- Leave submitting, e-verifying and paying to the person. A declaration is final (R12), so that act has to be theirs.
+- Leave submitting, e-verifying and paying to the person. If they identify an error in a submitted Form 1, check the filing window (R1) and whether Form 2 has been issued (R15.6 to R15.8). For a rejected Form 1, read R15.9. Explain the separate rules on refunds and completed assessments in R12.
 - Point borderline cases, high-value cases, entities, heirs and anyone with pending proceedings to a qualified tax professional, with the report in hand.
 
 ## 8. Worked skeleton

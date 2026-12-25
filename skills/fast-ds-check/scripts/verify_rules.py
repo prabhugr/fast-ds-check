@@ -495,6 +495,12 @@ def news_watch(get_source, known, snapshot_date=None):
         if not source.available:
             items.append({"source": source_id, "status": "NOT READ", "line": "this page is not on disk"})
             continue
+        items.append({"source": source_id, "status": "SOURCE", "line": source.basis})
+        pages = source.entry.get("pages_expected")
+        if pages and source.entry.get("pages_read", 0) < pages:
+            items.append({"source": source_id, "status": "PARTIAL",
+                          "line": "%s of %s news pages read. Check the missing pages for later notices."
+                                  % (source.entry.get("pages_read", 0), pages)})
         dated = None                      # the date printed on the line before a news item
         for line in source.text.splitlines():
             found_date = news_date(line)
@@ -711,6 +717,12 @@ def main(argv=None):
 
     snapshot_date, rules, known, errors, warnings = parse_rule_set(rule_paths)
     only = [item.strip() for item in args.only.split(",") if item.strip()]
+    known_ids = {rule["id"] for rule in rules} | {rule["group"] for rule in rules}
+    unknown = sorted(set(only) - known_ids)
+    if unknown:
+        problem = "Unknown rule or group in --only: %s" % ", ".join(unknown)
+        errors.append(problem)
+        print(problem, file=sys.stderr)
     rules = [rule for rule in rules if wanted(rule, only)]
     get_source, run_at, have_manifest, unreadable_manifest = load_sources(args.sources)
     if unreadable_manifest:

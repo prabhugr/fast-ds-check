@@ -379,6 +379,11 @@ def get_with_fallback(url, timeout, allow_archive, entry, alt_urls=(), want_pdf=
     return body
 
 
+def matches_expected_words(text, expected):
+    normalized = " ".join(text.lower().split())
+    return any(" ".join(words.lower().split()) in normalized for words in expected)
+
+
 def lacks_expected_words(source, out_dir, entry):
     """True when the registry names words the document should contain and none of them is there.
 
@@ -389,8 +394,7 @@ def lacks_expected_words(source, out_dir, entry):
     if not expected or not entry.get("text_file"):
         return False
     with open(os.path.join(out_dir, entry["text_file"]), encoding="utf-8", errors="replace") as handle:
-        text = " ".join(handle.read().lower().split())
-    return not any(" ".join(words.lower().split()) in text for words in expected)
+        return not matches_expected_words(handle.read(), expected)
 
 
 def fetch_document(source, out_dir, timeout, allow_archive):
@@ -409,35 +413,40 @@ def fetch_document(source, out_dir, timeout, allow_archive):
                          "Download it in a browser and rerun with --local %s=PATH." % source["id"])
         return entry
     entry.update(describe_file(path, is_pdf))
-
-    pages = source.get("pages")
-    if pages and not is_pdf and entry.get("text_file"):
-        # A paged list: read the following pages and join their text to the first.
-        text_path = os.path.join(out_dir, entry["text_file"])
-        joined = ["===== page 0: %s =====\n" % source["url"], open(text_path, encoding="utf-8").read()]
-        fetched = 1
-        for number in range(1, int(pages.get("last", 0)) + 1):
-            page_url = source["url"] + ("&" if "?" in source["url"] else "?") + pages["query"].format(n=number)
-            try:
-                _s, _f, _c, page_body = http_get(page_url, timeout)
-            except Exception as error:  # noqa: BLE001
-                joined.append("===== page %d could not be read: %s =====\n" % (number, describe_error(error)))
-                continue
-            page_path, _ = store(source["id"], page_body, out_dir, suffix="_p%d" % number)
-            joined.append("===== page %d: %s =====\n" % (number, page_url))
-            joined.append(html_to_text(page_body.decode("utf-8", "replace")))
-            fetched += 1
-            time.sleep(1)
-        with open(text_path, "w", encoding="utf-8") as handle:
-            handle.write("\n".join(joined))
-        entry["pages_read"] = fetched
-        entry["pages_expected"] = int(pages.get("last", 0)) + 1
     if lacks_expected_words(source, out_dir, entry):
         entry["mode"] = "failed"
         entry["unexpected_file"] = entry.get("file")
         entry["note"] = ("The address answered, but the page has none of the words this document should contain (%s). "
                          "It is probably an empty shell or a block page. Open the address in a browser, save the "
                          "document and rerun with --local %s=PATH." % ("; ".join(source["expect"]), source["id"]))
+        return entry
+
+    pages = source.get("pages")
+    if pages and not is_pdf and entry.get("text_file"):
+        # A paged list: read the following pages and join their text to the first.
+        text_path = os.path.join(out_dir, entry["text_file"])
+        with open(text_path, encoding="utf-8") as handle:
+            joined = ["===== page 0: %s =====\n" % source["url"], handle.read()]
+        fetched = 1
+        for number in range(1, int(pages.get("last", 0)) + 1):
+            page_url = source["url"] + ("&" if "?" in source["url"] else "?") + pages["query"].format(n=number)
+            try:
+                _s, _f, _c, page_body = http_get(page_url, timeout)
+                page_text = html_to_text(page_body.decode("utf-8", "replace"))
+                if not page_text.strip() or (source.get("expect") and not matches_expected_words(page_text, source["expect"])):
+                    raise ValueError("page did not contain the expected listing")
+            except Exception as error:  # noqa: BLE001
+                joined.append("===== page %d could not be read: %s =====\n" % (number, describe_error(error)))
+                continue
+            store(source["id"], page_body, out_dir, suffix="_p%d" % number)
+            joined.append("===== page %d: %s =====\n" % (number, page_url))
+            joined.append(page_text)
+            fetched += 1
+            time.sleep(1)
+        with open(text_path, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(joined))
+        entry["pages_read"] = fetched
+        entry["pages_expected"] = int(pages.get("last", 0)) + 1
     return entry
 
 

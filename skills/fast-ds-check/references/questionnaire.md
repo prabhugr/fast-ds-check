@@ -121,7 +121,7 @@ Ask for every year in range. The filed returns answer most of this block, whethe
 
 | Id | Ask | Why | Record |
 |---|---|---|---|
-| QD1 | Did you file an income tax return for the year? | R4 lists the grounds for a declaration, and one of them is that no return was filed. R20 has its own consequence for that. | Yes or no for each year. |
+| QD1 | Did you file an income tax return for the year? If you haven't filed, has the department completed an assessment for that year? | R4 covers a failure to file. R21.11 and R21.12 give the time limit and fee for a belated return for the latest year in the snapshot. | Whether a return was filed, the assessment status and any completion date for each year. |
 | QD2 | Which return form did you use, and on what date did you file it? | R25 says which forms carry the foreign-asset schedule. R4 compares the filing date with the scheme's commencement date (R1). | Form name, filing date, and whether that form carries the foreign-asset schedule. |
 | QD3 | Was it filed on time, filed late, revised, or filed as an updated return? | R21: the reporting rules name the kinds of return they look at. R19 concerns revised returns. | The kind of each filing for the year, with the provision printed on the return or acknowledgement. |
 | QD4 | How did the return answer the foreign-asset question, and what period did that question specify? | R25.3 and R25.12 separate the question period from the period printed in each Schedule FA table. | The answer, location and period as printed. |

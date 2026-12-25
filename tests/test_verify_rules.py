@@ -156,6 +156,19 @@ class NewsWatchTests(unittest.TestCase):
     def test_a_page_that_was_not_fetched_is_reported(self):
         self.assertEqual([item["source"] for item in self.by_status["NOT READ"]], ["S12"])
 
+    def test_news_lists_the_age_of_archived_and_downloaded_material(self):
+        by_source = {item["source"]: item["line"] for item in self.by_status["SOURCE"]}
+        self.assertIn("2001-01-02", by_source["S2"])
+        self.assertIn("2001-02-03", by_source["S1"])
+
+    def test_incomplete_pagination_is_reported_alongside_available_news(self):
+        get_source, _, _, _ = verify.load_sources(SOURCES)
+        get_source("S2").entry.update(pages_expected=3, pages_read=1)
+        items = verify.news_watch(get_source, [], "2001-01-01")
+        self.assertTrue(any(item["source"] == "S2" and item["status"] == "PARTIAL"
+                            and "1 of 3" in item["line"] for item in items))
+        self.assertTrue(any(item["source"] == "S2" and item["status"] == "LATER" for item in items))
+
 
 class FigureTests(unittest.TestCase):
     """A quote must not be confirmed by a different figure that shares its digits."""
@@ -303,6 +316,12 @@ class CommandLineTests(unittest.TestCase):
 
     def test_unknown_rule_id_matches_nothing(self):
         self.assertEqual(run("--rules", RULES, "--sources", SOURCES, "--only", "R99")[0], 2)
+
+    def test_unknown_rule_alongside_a_valid_rule_is_still_an_error(self):
+        code, data = report("--only", "R1,R99.2")
+        self.assertEqual(code, 2)
+        self.assertIn("R99.2", " ".join(data["errors"]))
+        self.assertEqual(data["summary"]["CONFIRMED"], 1)
 
 
 class RuleSetTests(unittest.TestCase):

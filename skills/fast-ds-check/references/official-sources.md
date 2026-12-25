@@ -91,7 +91,7 @@ Also look for anything newer than this list:
 
 If you find one, read it, cite it by its own URL and date, and prefer it where it is more recent.
 
-`scripts/verify_rules.py` helps with the second point. Its news watch lists every line on S1, S2 and S12 that names the scheme (`KNOWN` or `NEW`), and every item on the news page dated on or after the snapshot date that leaves the name out (`LATER`). Read the `NEW` items in full and the titles of the `LATER` items.
+`scripts/verify_rules.py` searches saved copies of S1, S2 and S12. It lists lines that name the scheme (`KNOWN` or `NEW`) and dated news items from the snapshot date onwards (`LATER`). Read the new items and check the coverage of the listings. `SOURCE` gives the origin of each copy, `PARTIAL` shows how many pages were read, and `NOT READ` identifies a missing source. Check the current listings for later notices before relying on a deadline.
 
 ## 3. Which source wins when two disagree
 

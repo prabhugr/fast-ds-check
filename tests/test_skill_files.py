@@ -26,7 +26,7 @@ PROSE_FILES = ["SKILL.md", "references/questionnaire.md", "references/documents.
                "references/rule-map.md", "references/official-sources.md"]
 VERDICTS = ["NO GAP FOUND", "SCHEME NOT AVAILABLE", "DECLARATION INDICATED",
             "ANOTHER ROUTE MAY COVER IT", "CANNOT CONCLUDE YET"]
-TEXT_SUFFIXES = (".md", ".json", ".py", ".txt", ".yml", ".yaml", ".toml", ".cfg", "LICENSE", ".gitignore")
+TEXT_SUFFIXES = (".md", ".json", ".py", ".txt", ".csv", ".svg", ".yml", ".yaml", ".toml", ".cfg", "LICENSE", ".gitignore")
 
 
 def load(path, name):
@@ -209,18 +209,26 @@ class HygieneTests(unittest.TestCase):
     HOME_PATH = re.compile(r"/Users/[A-Za-z0-9._-]+|/home/[A-Za-z0-9._-]+/|[A-Z]:\\Users\\")
     ALLOWED_EMAIL_ENDINGS = (".gov.in", ".nic.in")   # addresses printed in official documents
 
+    def test_screen_includes_the_shipped_csv_fixture_and_banner(self):
+        checked = {os.path.relpath(path, ROOT) for path in repo_text_files()}
+        self.assertIn(os.path.join("evals", "fixtures", "holding-record.csv"), checked)
+        self.assertIn(os.path.join("assets", "fast-ds-banner.svg"), checked)
+
     def test_no_tax_id_email_or_home_folder_path(self):
         problems = []
         for path in repo_text_files():
             text = read(path)
             relative = os.path.relpath(path, ROOT)
-            for match in self.PAN_LIKE.finditer(text):
-                problems.append("%s: looks like a PAN: %s" % (relative, match.group(0)))
-            for match in self.EMAIL.finditer(text):
-                if not match.group(0).lower().endswith(self.ALLOWED_EMAIL_ENDINGS):
-                    problems.append("%s: email address: %s" % (relative, match.group(0)))
-            for match in self.HOME_PATH.finditer(text):
-                problems.append("%s: home folder path: %s" % (relative, match.group(0)))
+            # Failure messages can appear in public CI logs. Withhold identifying filenames and values.
+            if any(pattern.search(relative) for pattern in (self.PAN_LIKE, self.EMAIL, self.HOME_PATH)):
+                problems.append("A repository filename contains an identifier (path withheld).")
+                relative = "[path withheld]"
+            if self.PAN_LIKE.search(text):
+                problems.append("%s: possible tax identifier" % relative)
+            if any(not match.group().lower().endswith(self.ALLOWED_EMAIL_ENDINGS) for match in self.EMAIL.finditer(text)):
+                problems.append("%s: private email address" % relative)
+            if self.HOME_PATH.search(text):
+                problems.append("%s: home folder path" % relative)
         self.assertEqual(problems, [])
 
 

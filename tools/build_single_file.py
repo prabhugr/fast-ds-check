@@ -43,7 +43,7 @@ HEADER = """# FAST-DS Check
 
 Use this guide to check whether your filed Indian returns account for your foreign holdings and income and whether a disclosure under FAST-DS may be relevant. The result shows what was checked, any gaps found by year and the rules behind your filing options.
 
-**How to use it.** Attach the guide to your assistant and ask, “Could FAST-DS apply to me? Help me check my returns.” You can start with what you remember and add statements or filed returns when a question calls for them.
+**How to use it.** Attach the guide to your assistant and ask, “Could FAST-DS apply to me? Help me check my returns.” Start with what you remember. A hosted assistant processes what you paste or attach under its provider’s terms. If a record is needed, share just the relevant pages or entries with your PAN, account numbers and other identifiers redacted. Keep passwords and one-time codes out of the chat.
 
 **Screening.** Check the person's message against the questions in `references/questionnaire.md`. Give the short NO GAP FOUND answer when every material screening point has been answered and supports it.
 

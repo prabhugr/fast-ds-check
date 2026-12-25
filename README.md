@@ -10,7 +10,9 @@ This independent open-source project has no government affiliation and gives no 
 
 ## What it does
 
-Download [the single-file guide](single-file/fast-ds-check.md), attach it in your assistant’s chat and ask, “Could FAST-DS apply to me? Help me check my returns.” See [Install](#install) for other ways to use the skill.
+Open [the single-file guide](single-file/fast-ds-check.md) on GitHub and select **Download raw file**. Attach the downloaded file in your assistant’s chat and ask, “Could FAST-DS apply to me? Help me check my returns.” See [Install](#install) for other ways to use the skill.
+
+Start with what you remember. A hosted assistant processes anything you paste or attach under its provider’s terms. If a record is needed, share only the relevant pages or entries and redact your PAN, account numbers and other identifiers first.
 
 Ask your assistant in your own words. For example:
 
@@ -105,11 +107,11 @@ Many other assistants read `~/.agents/skills/` and `.agents/skills/` as well. Ch
 
 ## Privacy
 
-- The skill needs the network only for the official addresses in its source list and for the web archive copy of those same addresses. One of them is the Reserve Bank of India's reference rate search form, which the fetch script submits for the days around 31 March 2026. Nothing about you is sent.
+- The source downloader requests public documents from the listed government sites and their archived copies. Its requests use public document addresses, legislation identifiers and fixed search dates for the Reserve Bank of India’s exchange rates. Your tax records and identifiers stay out of these requests.
 - It tells the assistant to keep PAN, account numbers and other identifiers out of web searches and URLs, to send a document to an outside service only after you agree, to mask identifiers in anything it writes, and to write files only in a folder you agree to.
-- Working files go into `fast-ds-check-work/`, which `.gitignore` excludes. Keep your tax documents out of this repository and out of issues and pull requests.
-- Whatever you share with an AI assistant is processed by that assistant under its provider's terms. The skill cannot change that. Share what you are comfortable sharing.
-- This repository holds no personal data. The test scenarios use invented people and invented figures.
+- Keep your tax documents in a private folder outside the repository. The repository’s `.gitignore` covers `fast-ds-check-work/` and the default report name in this checkout. Keep tax records out of GitHub issues and pull requests.
+- If a PDF needs a password, open it yourself in a PDF reader on your device and share the relevant redacted pages or figures. Keep passwords and one-time codes out of the chat.
+- The example return and holding statement use invented figures. The repository contains no taxpayer records.
 
 ## Repository layout
 

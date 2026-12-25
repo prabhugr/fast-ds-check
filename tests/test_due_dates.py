@@ -317,6 +317,7 @@ class ScheduleTest(unittest.TestCase):
         extra = ["--form3-date", "2031-12-05", "--certificate-months", "4", "--certificate-anchor", "end-of-month"]
         result = run_json(*(BASE + ORDER + TODAY + extra))
         self.assertEqual(result["certificate"]["latest_date"], "2032-04-30")
+        self.assertIn("earlier amounts and dates", " ".join(result["notes"]))
         by_event = run_json(*(BASE + ORDER + TODAY + swap(extra, "--certificate-anchor", "event-date")))
         self.assertEqual(by_event["certificate"]["latest_date"], "2032-04-05")
         self.assertIsNone(run_json(*(BASE + ORDER + TODAY))["certificate"])
@@ -331,6 +332,66 @@ class ScheduleTest(unittest.TestCase):
         self.assertEqual(result["certificate"]["latest_date"], "2032-04-30")
         same_day = run_json(*swap(swap(args, "--pay-date", ORDER[1]), "--form3-date", ORDER[1]))
         self.assertEqual(same_day["cases"][0]["payment"]["position"], "normal-period")
+
+    def test_instalments_accrue_interest_on_the_principal_paid_on_each_date(self):
+        args = BASE + ORDER + TODAY + [
+            "--amount", "1200",
+            "--instalment", "2032-01-04=400", "--instalment", "2031-11-30=200",
+            "--instalment", "2031-12-03=600",
+            "--form3-date", "2032-01-04", "--certificate-months", "4", "--certificate-anchor", "end-of-month"]
+        result = run_json(*args)
+        case = result["cases"][0]
+        self.assertEqual([payment["interest"] for payment in case["instalments"]], ["0.00", "42.00", "56.00"])
+        self.assertEqual(case["instalment_interest_total"], "98.00")
+        self.assertEqual(result["certificate"]["latest_date"], "2032-05-31")
+        self.assertIn("98.00", run(*args)[1])
+
+    def test_whole_month_interest_does_not_depend_on_how_payments_are_split(self):
+        args = BASE + ORDER + TODAY + ["--amount", "0.30"]
+        split = ["--instalment", "2031-12-03=0.10", "--instalment", "2031-12-03=0.10",
+                 "--instalment", "2031-12-17=0.10"]
+        parts = run_json(*(args + split))
+        payments = parts["cases"][0]["instalments"]
+        self.assertEqual([payment["interest_before_rounding"] for payment in payments], ["0.007"] * 3)
+        self.assertEqual([payment["interest"] for payment in payments], ["0.01"] * 3)
+        single = run_json(*(args + ["--pay-date", "2031-12-17"]))
+        self.assertEqual(parts["cases"][0]["instalment_interest_total"], "0.02")
+        self.assertEqual(parts["cases"][0]["instalment_interest_total"], single["cases"][0]["payment"]["interest"])
+        self.assertIn("gives no rounding method", " ".join(parts["notes"]))
+
+    def test_incomplete_instalments_cannot_support_a_certificate(self):
+        args = BASE + ORDER + TODAY + ["--amount", "1000", "--instalment", "2031-12-03=600",
+                                      "--form3-date", "2031-12-04", "--certificate-months", "4",
+                                      "--certificate-anchor", "end-of-month"]
+        result = run_json(*args)
+        self.assertIsNone(result["certificate"])
+        self.assertIn("400.00", " ".join(result["notes"]))
+        self.assertEqual(result["cases"][0]["instalment_interest_total"], "42.00")
+
+    def test_no_certificate_projection_for_late_payment_or_intimation(self):
+        cert = ["--form3-date", "2032-03-02", "--certificate-months", "4", "--certificate-anchor", "end-of-month"]
+        for payment_args, reason in [
+            (["--amount", "1000", "--pay-date", "2032-03-01"], "after the payment outer limit"),
+            (["--amount", "1000", "--instalment", "2032-03-01=1000"], "after the payment outer limit"),
+            (["--amount", "1000", "--pay-date", "2032-02-29"], "after its computed deadline"),
+            ([], "after its computed deadline"),
+        ]:
+            with self.subTest(payment=payment_args):
+                result = run_json(*(BASE + ORDER + TODAY + cert + payment_args))
+                self.assertIsNone(result["certificate"])
+                self.assertIn(reason, " ".join(result["notes"]))
+                self.assertNotIn("instalment_interest_total", result["cases"][0])
+        # The last day of the further period is still in time.
+        at_deadline = run_json(*(BASE + ORDER + TODAY + swap(cert, "--form3-date", "2032-02-29")
+                                + ["--pay-date", "2032-02-29"]))
+        self.assertEqual(at_deadline["certificate"]["latest_date"], "2032-06-30")
+
+    def test_form3_without_actual_form2_date_does_not_forecast_a_certificate(self):
+        cert = ["--form3-date", "2032-02-29", "--certificate-months", "4", "--certificate-anchor", "end-of-month"]
+        result = run_json(*(BASE + TODAY + cert))
+        self.assertIsNone(result["certificate"])
+        self.assertEqual(result["cases"], [])
+        self.assertIn("receipt date", " ".join(result["notes"]))
 
     def test_text_output_shows_inputs_working_and_the_closing_note(self):
         code, out, _ = run(*(BASE + ORDER + TODAY + ["--amount", "1000", "--pay-date", "2031-12-17"]))
@@ -388,6 +449,19 @@ class ScheduleBadInputTest(unittest.TestCase):
         self.assert_rejected(BASE + cert + ["--pay-date", "2031-06-21"], "before --pay-date")
         self.assert_rejected(BASE + ORDER + swap(cert, "--form3-date", "2031-06-23")
                              + ["--pay-date", "2031-06-24"], "before --pay-date")
+
+    def test_instalments_reconcile_to_form2_and_form3(self):
+        part = ["--instalment", "2031-12-03=100"]
+        self.assert_rejected(BASE + ORDER + part, "total principal")
+        self.assert_rejected(BASE + ORDER + ["--amount", "80"] + part, "exceeds")
+        self.assert_rejected(BASE + ORDER + part + ["--pay-date", "2031-12-01"], "not allowed")
+        for value in ("2031-12-03", "2031-12-03=0", "2031-12-03=-100", "2031-02-30=100",
+                      "2031-06-01=100", "2031-12-03=100,1"):
+            with self.subTest(value=value):
+                self.assert_rejected(BASE + ORDER + ["--amount", "100", "--instalment", value])
+        self.assert_rejected(BASE + ORDER + part + ["--amount", "100", "--form3-date", "2031-12-02",
+                             "--certificate-months", "4", "--certificate-anchor", "end-of-month"], "final --instalment")
+
     def test_every_period_and_rate_is_required(self):
         for flag in ("--form1-date", "--order-months", "--order-anchor", "--pay-months", "--pay-anchor",
                      "--further-months", "--interest-percent-per-month", "--part-month"):
