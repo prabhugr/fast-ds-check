@@ -1,0 +1,19 @@
+# Working folders the skill creates. They can hold personal tax data. Never commit them.
+fast-ds-check-work/
+fast-ds-check-report.md
+*-workspace/
+
+# Python
+__pycache__/
+*.pyc
+
+# Packaged skill archives
+*.skill
+*.zip
+dist/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

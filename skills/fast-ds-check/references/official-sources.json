@@ -1,0 +1,427 @@
+{
+  "_about": "Registry of official sources for FAST-DS 2026. This file holds locations only. The rules themselves are in rules.md and the group files in rules/, with quotes that cite these source ids. scripts/fetch_sources.py reads this file. Keep official-sources.md in step with it.",
+  "registry_reviewed_on": "2026-12-25",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "e-Filing portal home page (scheme banner and What's New)",
+      "publisher": "Income Tax Department, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/",
+      "kind": "html",
+      "core": true,
+      "auto": true,
+      "use_for": "Current closing date shown to taxpayers; any announcement of an extension.",
+      "expect": [
+        "Income Tax Department"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "e-Filing portal Latest News",
+      "publisher": "Income Tax Department, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/latest-news",
+      "kind": "html",
+      "core": true,
+      "auto": true,
+      "use_for": "Notifications about the scheme, including the rules notification and any change of the last date. The list is paged; the script reads the first pages and joins them.",
+      "pages": {
+        "query": "page=%2C{n}",
+        "last": 8
+      },
+      "expect": [
+        "Income Tax Department"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "FAQs on Form 1 of FAST-DS",
+      "publisher": "Income Tax Department, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/newdownloads/form1/of%20fast-ds-faq",
+      "kind": "html",
+      "core": true,
+      "auto": true,
+      "use_for": "Eligibility, grounds, exclusions, dates, the two categories, amounts, limits, valuation, forms and timelines, in the department's own words.",
+      "expect": [
+        "Foreign Assets of Small Taxpayers",
+        "FAST-DS",
+        "FADS"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Form 1 of FADS 2026 - User Manual",
+      "publisher": "Income Tax Department, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/newdownloads/form%201%20of%20fads-um",
+      "kind": "html",
+      "core": false,
+      "auto": true,
+      "use_for": "Portal path, prerequisites, the parts and annexures of Form 1, attachments, e-verification.",
+      "expect": [
+        "Foreign Assets of Small Taxpayers",
+        "FAST-DS",
+        "FADS"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "FAST-DS payment help (challan ITNS 289) - FAQs",
+      "publisher": "Income Tax Department, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/newdownloads/foreign%20assets%20of%20small%20taxpayers",
+      "kind": "html",
+      "core": false,
+      "auto": true,
+      "use_for": "How the amount in the Form 2 order is paid. The page links to a payment user manual and to Form 1 and Form 3 help pages.",
+      "expect": [
+        "Foreign Assets of Small Taxpayers",
+        "FAST-DS",
+        "FADS"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "CBDT FAQs on FAST-DS (first set)",
+      "publisher": "Central Board of Direct Taxes, incometaxindia.gov.in",
+      "url": "https://www.incometaxindia.gov.in/documents/81799/15520974/FAST-DS-FAQs.pdf",
+      "kind": "pdf",
+      "core": true,
+      "auto": true,
+      "use_for": "Scheme dates, eligibility, categories, amounts, limits, valuation rules as restated by CBDT, Forms 1 to 4, immunity, exclusions.",
+      "fetch_note": "This site refused automated downloads (HTTP 403) when the registry was reviewed, and it opens in an ordinary browser. The script then tries an archived copy of this same URL. If that also fails, ask the person to open the URL in a browser, save the PDF and pass it with --local S6=PATH. The site lists its FAQ sets at https://www.incometaxindia.gov.in/frequently-asked-questions-faqs.",
+      "expect": [
+        "Foreign Assets of Small Taxpayers",
+        "FAST-DS",
+        "FADS"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "CBDT Supplementary FAQs on FAST-DS (continuation)",
+      "publisher": "Central Board of Direct Taxes, incometaxindia.gov.in",
+      "url": "https://www.incometaxindia.gov.in/documents/d/guest/supplementary-faqs-fast-ds-pdf",
+      "kind": "pdf",
+      "core": true,
+      "auto": true,
+      "use_for": "Worked examples and clarifications: partial declarations, exchange rate, joint holders, residential status, pending proceedings, comparison with Black Money Act consequences, small-value accounts, revised-return route, mixed sources, single Form 1, refiling, tax credit, entities and legal heirs.",
+      "fetch_note": "Same site as S6 and the same fallback applies. Check the e-Filing portal and the FAQs page of incometaxindia.gov.in (https://www.incometaxindia.gov.in/frequently-asked-questions-faqs) for any later set of FAQs and read that too.",
+      "expect": [
+        "Foreign Assets of Small Taxpayers",
+        "FAST-DS",
+        "FADS"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Finance Act, 2026 - text as passed by both Houses of Parliament",
+      "publisher": "Parliament of India (Digital Sansad)",
+      "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/finance47202624824PM.pdf?source=legislation",
+      "kind": "pdf",
+      "core": true,
+      "auto": true,
+      "use_for": "Chapter IV (the scheme itself): definitions, who may declare, the table of categories and amounts, payment procedure, immunity, exclusions. Also the sections of the same Act that amend the Black Money Act and the return-revision provisions. The second address is the Act as published in the Gazette. Read the corrigenda in S18 with either copy.",
+      "fetch_note": "Large PDF. Search it for the chapter heading of the scheme. Cross-references inside the chapter print section numbers that the corrigenda in S18 correct. The script tries the Gazette copy when this address fails.",
+      "expect": [
+        "Foreign Assets of Small Taxpayers",
+        "FAST-DS",
+        "FADS"
+      ],
+      "alt_urls": [
+        "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Foreign Assets of Small Taxpayers - Disclosure Scheme Rules, 2026 (CBDT notification with Forms 1 to 4)",
+      "publisher": "Central Board of Direct Taxes, published on the e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-08/Notification%20114.pdf",
+      "kind": "pdf",
+      "core": true,
+      "auto": true,
+      "use_for": "The rules themselves: valuation of each asset type, currency conversion, limits, tolerance, and Forms 1 to 4.",
+      "fetch_note": "Linked from the Latest News item that announces the notification (S2). If the address changes, find the item in S2 and follow its link. The gazette copy is bilingual, so the text version may start in Hindi; search it for the English rule headings.",
+      "expect": [
+        "Foreign Assets of Small Taxpayers",
+        "FAST-DS",
+        "FADS"
+      ],
+      "alt_urls": [
+        "https://egazette.gov.in/WriteReadData/2026/275490.pdf"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Black Money (Undisclosed Foreign Income and Assets) and Imposition of Tax Act, 2015 (Act 22 of 2015), as amended",
+      "publisher": "India Code, Legislative Department",
+      "url": "https://indiacode.gov.in/",
+      "kind": "html",
+      "core": true,
+      "auto": true,
+      "use_for": "Current text of every section, with amendment footnotes: definition of undisclosed asset; charge of tax; penalties for undisclosed income and assets; penalties for failing to furnish a return or to report foreign assets and income, with their provisos and the Explanation on valuation; prosecution provisions.",
+      "fetch": "indiacode_act",
+      "act_id": "AC_CEN_2_2_00045_201522_1517807328155",
+      "fetch_note": "Read through India Code's public search API, one record per section. India Code can lag behind a recent amending Act, so compare the accession date in the file with S8 and S11 and read the amending sections there."
+    },
+    {
+      "id": "S11",
+      "title": "Finance (No. 2) Act, 2024 - Gazette of India",
+      "publisher": "e-Gazette, Government of India",
+      "url": "https://egazette.gov.in/WriteReadData/2024/256436.pdf",
+      "kind": "pdf",
+      "core": false,
+      "auto": true,
+      "use_for": "The section that amends the Black Money Act penalty provisos for small-value assets: exact wording, asset types covered, threshold and commencement date.",
+      "fetch_note": "Some clients fail the TLS certificate check on this host. Do not switch certificate checking off. Use the archived copy or ask the user to download the PDF.",
+      "expect": [
+        "Finance (No. 2) Act, 2024"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Press Information Bureau releases on FAST-DS",
+      "publisher": "Press Information Bureau, Government of India",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353053",
+      "kind": "html",
+      "core": false,
+      "auto": true,
+      "use_for": "Official statements about the closing date and any extension. The address is one release, dated 22 December 2026. The site refused automated downloads when the registry was reviewed and opens in an ordinary browser. Its list of releases by ministry and month is at https://www.pib.gov.in/allRel.aspx.",
+      "expect": [
+        "Foreign Assets of Small Taxpayers",
+        "FAST-DS",
+        "FADS"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "CBDT guide: Enhancing Tax Transparency on Foreign Assets and Income",
+      "publisher": "Income Tax Department, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2024-11/Enhancing%20Tax%20Transparency%20on%20Foreign%20Assets%20and%20Income.pdf",
+      "kind": "pdf",
+      "core": false,
+      "auto": true,
+      "use_for": "How Schedule FA and Schedule FSI work: who must fill them, the reporting period, the tables, which return forms carry them, and how long a return can be revised.",
+      "expect": [
+        "Schedule FA"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Notified return forms ITR-1 and ITR-4 for assessment year 2026-27 (Notification No. 45/2026)",
+      "publisher": "Central Board of Direct Taxes, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification%20No.45_2026.pdf",
+      "kind": "pdf",
+      "core": false,
+      "auto": true,
+      "use_for": "Who may use the simpler return forms, which carry no foreign-asset schedule. The address is the notification for one assessment year. For other years, find that year's forms under Downloads on the e-Filing portal.",
+      "expect": [
+        "ITR-1",
+        "SAHAJ"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Memorandum explaining the provisions in the Finance Bill, 2026",
+      "publisher": "Ministry of Finance, indiabudget.gov.in",
+      "url": "https://www.indiabudget.gov.in/doc/memo.pdf",
+      "kind": "pdf",
+      "core": false,
+      "auto": false,
+      "use_for": "Explanatory background only. It is not the law. This address serves the current year's budget and will point to a different document after the next budget."
+    },
+    {
+      "id": "S16",
+      "title": "Notified return form ITR-2 for assessment year 2026-27 (Notification No. 46/2026)",
+      "publisher": "Central Board of Direct Taxes, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification%20No.46_2026.pdf",
+      "kind": "pdf",
+      "core": false,
+      "auto": true,
+      "use_for": "The wording of the foreign-asset question, Schedule FA with each of its tables, Schedule FSI and Schedule TR, as printed in the form. The address is the notification for one assessment year. A person's own filed return shows the wording for the year it was filed. Corrigenda to this notification are listed in S2.",
+      "expect": [
+        "Schedule FA"
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "Notified return form ITR-3 for assessment year 2026-27 (Notification No. 47/2026)",
+      "publisher": "Central Board of Direct Taxes, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification_No_47_2026.pdf",
+      "kind": "pdf",
+      "core": false,
+      "auto": true,
+      "use_for": "The same schedules as S16, for a person who has business or professional income. Corrigenda to this notification are listed in S2.",
+      "expect": [
+        "Schedule FA"
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "Corrigenda to the Finance Act, 2026 (Gazette of India, Extraordinary, Part II, Section 1, 22 April 2026)",
+      "publisher": "Ministry of Law and Justice, Gazette of India",
+      "url": "https://egazette.gov.in/WriteReadData/2026/271980.pdf",
+      "kind": "pdf",
+      "core": false,
+      "auto": true,
+      "expect": [
+        "Finance Act, 2026"
+      ],
+      "use_for": "Corrections to the printed text of the Finance Act, 2026, including the section numbers that the scheme chapter cross-refers to. Read it with S8 every time."
+    },
+    {
+      "id": "S19",
+      "title": "Black Money (Undisclosed Foreign Income and Assets) and Imposition of Tax Act, 2015, consolidated text published by India Code",
+      "publisher": "India Code, Legislative Department",
+      "url": "https://indiacode.gov.in/server/api/core/bitstreams/8422911b-579d-4898-baf6-9b607cfb7fa3/content",
+      "kind": "pdf",
+      "core": false,
+      "auto": true,
+      "expect": [
+        "Black Money"
+      ],
+      "use_for": "The whole Act in one document with amendment footnotes, as a cross-check on S10. The first page states the date up to which amendments are included.",
+      "fetch_note": "This address is one edition of the consolidated text. If it fails, open the Act's page on India Code and download the current edition."
+    },
+    {
+      "id": "S20",
+      "title": "Form 3 of FADS 2026: user manual",
+      "publisher": "Income Tax Department, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/newdownloads/form3-um",
+      "kind": "html",
+      "core": false,
+      "auto": true,
+      "expect": [
+        "Form 3"
+      ],
+      "use_for": "How the intimation of payment in Form 3 is submitted on the portal, and how the portal describes the payment dates and the interest for late payment."
+    },
+    {
+      "id": "S21",
+      "title": "e-Pay Tax user manual for the scheme challan (ITNS 289)",
+      "publisher": "Income Tax Department, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax/foreign%20assets-um",
+      "kind": "html",
+      "core": false,
+      "auto": true,
+      "expect": [
+        "ITNS 289"
+      ],
+      "use_for": "The steps for paying the amount in the Form 2 order, and what the portal says about a wrong payment."
+    },
+    {
+      "id": "S22",
+      "title": "e-Filing portal FAQs on income tax returns",
+      "publisher": "Income Tax Department, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns",
+      "kind": "html",
+      "core": false,
+      "auto": true,
+      "expect": [
+        "revised return"
+      ],
+      "use_for": "What the portal says about the time allowed for a revised return for the current assessment year."
+    },
+    {
+      "id": "S23",
+      "title": "e-Filing portal help page for non-resident individuals",
+      "publisher": "Income Tax Department, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-0",
+      "kind": "html",
+      "core": false,
+      "auto": true,
+      "expect": [
+        "Non-Resident"
+      ],
+      "use_for": "The portal's statement of the tests for residential status. The tests themselves sit in the Income-tax Act, which is outside this list."
+    },
+    {
+      "id": "S24",
+      "title": "Black Money (Undisclosed Foreign Income and Assets) and Imposition of Tax Rules, 2015, as first notified (Notification No. 58/2015)",
+      "publisher": "Central Board of Direct Taxes, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2020-08/black-money-rules.pdf",
+      "kind": "pdf",
+      "core": false,
+      "auto": true,
+      "expect": [
+        "Black Money"
+      ],
+      "use_for": "How the Black Money Act values an asset when it taxes one, for comparison with the scheme's own valuation rule. This copy is the rules as first notified and does not show later amendments."
+    },
+    {
+      "id": "S25",
+      "title": "CBDT note on foreign asset information shown in the Annual Information Statement",
+      "publisher": "Income Tax Department, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/Annexure.pdf",
+      "kind": "pdf",
+      "core": false,
+      "auto": true,
+      "expect": [
+        "Foreign"
+      ],
+      "use_for": "Where a person can see the foreign asset information that the department has received about them. It helps with fact-gathering and sets no rule of the scheme."
+    },
+    {
+      "id": "S26",
+      "title": "Reserve Bank of India reference rate archive",
+      "publisher": "Reserve Bank of India",
+      "url": "https://www.rbi.org.in/scripts/ReferenceRateArchive.aspx",
+      "kind": "html",
+      "core": false,
+      "auto": true,
+      "use_for": "Reference rates by date and currency, for the currency conversion rule. The script asks the archive for 25 March to 2 April 2026, the days around the valuation date.",
+      "discover": "The page is a search form. Work the form when your tools can, or ask the person to: choose the dates around the day the rules sheet names for the conversion, tick the currency, and read the rate. Record the rate, its date, who read it and when.",
+      "fetch": "form",
+      "form": {
+        "fields": {
+          "chkAll": "on",
+          "txtFromDate": "25/03/2026",
+          "txtToDate": "02/04/2026",
+          "btnSubmit": " GO "
+        }
+      },
+      "expect": [
+        "INR / 1 USD"
+      ]
+    },
+    {
+      "id": "S27",
+      "title": "Memorandum explaining the provisions in the Finance (No. 2) Bill, 2024",
+      "publisher": "Ministry of Finance, Union Budget",
+      "url": "https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf",
+      "kind": "pdf",
+      "core": false,
+      "auto": true,
+      "expect": [
+        "Black Money Act"
+      ],
+      "use_for": "The Government's description of the former foreign bank account provisos to sections 42 and 43 before their substitution. See the paragraph explaining clause 156.",
+      "fetch_note": "This site refused automated downloads when the registry was reviewed. The script then uses an archived copy of this same URL."
+    },
+    {
+      "id": "S28",
+      "title": "Income-tax Act, 1961, section 5: Scope of total income",
+      "publisher": "Income Tax Department",
+      "url": "https://www.incometaxindia.gov.in/income-tax-act",
+      "kind": "html",
+      "core": false,
+      "auto": false,
+      "use_for": "Year-by-year scope of total income by residential status under the 1961 Act, including the proviso for a resident who is not ordinarily resident.",
+      "discover": "The address is the Income-tax Act, 1961 on the CBDT website, which refuses automated readers and opens in an ordinary browser. Choose Section - 5 in the list and read it in the document viewer. To let the checker match the quotes, save that text to a file and pass it with --local S28=PATH."
+    },
+    {
+      "id": "S29",
+      "title": "Income Tax Department ITR-2 FAQs for AY 2026-27",
+      "publisher": "Income Tax Department, e-Filing portal",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr-2/itr-2-faqs",
+      "kind": "html",
+      "core": false,
+      "auto": true,
+      "expect": [
+        "234-I",
+        "Total Income"
+      ],
+      "use_for": "Question 22 identifies when the portal applies the section 234-I revised-return fee for AY 2026-27 and both fee bands."
+    }
+  ],
+  "not_sources": [
+    "News sites, chartered accountant blogs, broker help pages and AI-generated summaries. Use them only to find an official document, then read the official document.",
+    "The rules snapshot (references/rules.md and the group files in references/rules/) on its own. It is a copy of official words taken on its snapshot date. It stands in for an official document only with the label 'snapshot only'."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {
+      "id": "../outside",
+      "title": "Bad id",
+      "url": "https://www.incometax.gov.in/x",
+      "kind": "html"
+    }
+  ]
+}

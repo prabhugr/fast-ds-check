@@ -1,0 +1,14 @@
+{
+  "name": "fast-ds-check",
+  "owner": {
+    "name": "fast-ds-check contributors"
+  },
+  "description": "Prepares a FAST-DS review brief for your chartered accountant from foreign holdings, filed Indian returns and official guidance. It highlights possible reporting gaps and questions to resolve.",
+  "plugins": [
+    {
+      "name": "fast-ds-check",
+      "source": "./",
+      "description": "Prepares a FAST-DS review brief for your chartered accountant from foreign holdings, filed Indian returns and official guidance. It highlights possible reporting gaps and questions to resolve."
+    }
+  ]
+}

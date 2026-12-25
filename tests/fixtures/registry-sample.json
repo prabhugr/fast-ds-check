@@ -1,0 +1,64 @@
+{
+  "registry_reviewed_on": "2001-01-01",
+  "_about": "Invented registry for the test suite. The addresses use official host names so that the host check passes, and the tests never open them.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Sample page",
+      "url": "https://www.incometax.gov.in/sample/page",
+      "kind": "html",
+      "core": true,
+      "auto": true,
+      "expect": [
+        "sample words"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Sample PDF with a second address",
+      "url": "https://www.incometaxindia.gov.in/sample/doc.pdf",
+      "alt_urls": [
+        "https://egazette.gov.in/sample/doc.pdf"
+      ],
+      "kind": "pdf",
+      "core": true,
+      "auto": true
+    },
+    {
+      "id": "S3",
+      "title": "Sample PDF that only the archive has",
+      "url": "https://www.incometaxindia.gov.in/sample/faq.pdf",
+      "kind": "pdf",
+      "core": false,
+      "auto": true
+    },
+    {
+      "id": "S4",
+      "title": "Sample source that is looked up by hand",
+      "url": "https://www.rbi.org.in/sample",
+      "kind": "html",
+      "core": false,
+      "auto": false,
+      "discover": "Look it up by hand."
+    },
+    {
+      "id": "S5",
+      "title": "Sample search form",
+      "url": "https://www.rbi.org.in/sample/form",
+      "kind": "html",
+      "core": false,
+      "auto": true,
+      "fetch": "form",
+      "form": {
+        "fields": {
+          "txtFromDate": "01/02/2001",
+          "btnSubmit": " GO "
+        }
+      },
+      "expect": [
+        "sample rate table"
+      ],
+      "discover": "Work the form by hand."
+    }
+  ]
+}

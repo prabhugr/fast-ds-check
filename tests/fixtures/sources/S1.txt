@@ -1,0 +1,8 @@
+Sample portal page used by the test suite.
+The sample window closes on the 7th day of Smarch in the year of the test; forms
+received after that day are not taken up by the sample office.
+Reminder: the FAST-DS sample window is closing soon for sample taxpayers.
+A line about something else entirely.
+The sample rate is 1.5 per cent of the sample value.
+A sample sum of 25 lakh rupees or less is shown on this line of the sample page.
+Sample FAST–DS notice with a dash between the letters.

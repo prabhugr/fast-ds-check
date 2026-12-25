@@ -1,0 +1,9 @@
+===== page 0: sample news list =====
+Notification No. 7 of the sample year sets out the Disclosure Scheme sample rules. Click here
+The fee in the sample is 1,234 rupees (one thousand two hundred and thirty-
+four rupees) for each “form”, payable within three months of the sample order.
+Notification No. 7 of the sample year has been amended to extend the sample closing day. Click here
+ 05-Jan-2001
+A sample order about something that names nothing in particular. Click here
+ 20-Dec-2000
+An older sample item from before the fixture snapshot date. Click here

@@ -1,0 +1,28 @@
+{
+  "_document": "Synthetic filed ITR-2 extract for a fictional assessment. Selected fields only.",
+  "ITR": {
+    "ITR2": {
+      "Form_ITR2": {"AssessmentYear": "2026-27", "ReturnType": "original", "DateOfFiling": "2026-07-16"},
+      "PartA_GEN1": {"ResidentialStatus": "Resident and ordinarily resident"},
+      "PartB_TTI": {"Item19ForeignAssetOrIncome": "Yes"},
+      "ScheduleFA": {
+        "ReportingPeriodEnd": "2025-12-31",
+        "TableA3": [
+          {
+            "Company": "Marigold Kiln SA",
+            "Country": "France",
+            "DateOfAcquisition": "2025-07-03",
+            "InitialValueINR": 98040,
+            "PeakValueINR": 109540,
+            "ClosingValueINR": 104810,
+            "GrossAmountsCreditedINR": 0,
+            "GrossProceedsINR": 0
+          }
+        ]
+      },
+      "ScheduleSalary": {"StockPerquisiteINR": 98040},
+      "ScheduleOS": {"ForeignDividendINR": 0},
+      "ScheduleFSI": []
+    }
+  }
+}

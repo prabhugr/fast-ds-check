@@ -1,0 +1,198 @@
+{
+  "skill_name": "fast-ds-check",
+  "_about": "All cases and records are invented. Cases 1–5 are qualitative exercises. Cases 6 onward can be run and scored against assistant answers with python3 evals/check.py. The scored scenarios use the snapshot date in the emitted input.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "nothing-foreign-worried-by-sms",
+      "prompt": "got an sms from the income tax dept about foreign assets and that FAST-DS is closing soon. now im worried. i have never lived abroad, no foreign bank account, no us stocks, no shares from my company, nothing outside india. only indian mutual funds, PF, an FD and a flat in pune. salaried, i file ITR-1 every year. do i need to file this fast ds thing??",
+      "expected_output": "Asks for any material screening answers the initial message leaves open, including foreign income and signing authority. Gives NO GAP FOUND only after the material screening answers support it. Distinguishes a general reminder from an asset-specific message. States the scope and source basis.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "employee-share-plan-small-holding",
+      "prompt": "I work for the India arm of a European engineering company. Since 2021 I have been buying parent company shares through the employee share purchase plan. The money is deducted from my salary and the shares sit with the plan administrator in Germany in an account in my name. Today I hold about 310 shares, worth around EUR 9,400 on 31 March 2026. The highest it has been is about EUR 10,100 in February 2026. Year-end values: Dec 2021 EUR 1,150; Dec 2022 EUR 2,900; Dec 2023 EUR 4,800; Dec 2024 EUR 7,300; Dec 2025 EUR 9,000. Dividends of EUR 40 to 150 a year were paid into the plan account and reinvested. I never sold anything. My CA filed ITR-1 for AY 2022-23 and AY 2023-24, and ITR-2 for AY 2024-25, 2025-26 and 2026-27, but Schedule FA is blank in all of them and the foreign asset question says No. The discount on the shares was taxed as a perquisite in my Form 16 each year. The dividends were never shown in my returns. I have been resident in India all through. No notices. Do I need to do FAST-DS and what will it cost? I do not have the documents with me right now, so please go by what I have told you.",
+      "expected_output": "Builds the facts tables from the message and marks every fact self-declared. Finds the reporting gap year by year, including the years filed on a form without the foreign-asset schedule, and the dividends left out of the returns. Maps the gap to the scheme's categories in the Act's words, covering the asset paid for from taxed salary and the untaxed dividends reinvested in it. Tests the small-value relief in the statute's own words for each year, shows any difference between the statute and the FAQ wording, and shows the conversion working. Compares the routes in a table. Gives one of the five verdicts with a confidence level that is below high, lists what would change the result, and shows cost and dates with the working if a declaration is discussed. Every rule carries a quote, source, locator and status. Never says the person must file.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "returned-from-abroad-accounts-and-pension",
+      "prompt": "Moved back to Bengaluru from the UK in June 2022 after 9 years there. As per my returns I was RNOR for FY 2022-23 and FY 2023-24 and ordinarily resident from FY 2024-25. I still have: (1) a UK current account opened in 2014, balance about GBP 6,200 on 31 Mar 2026; (2) a UK investment account with index funds, about GBP 71,000 on 31 Mar 2026, all of it put in from my UK salary before 2022; (3) a UK workplace pension, about GBP 48,000, which I cannot touch till I am 57. Returns: AY 2023-24 and AY 2024-25 were ITR-2 as RNOR, AY 2025-26 was ITR-2 as resident, and none of them had anything in Schedule FA. For AY 2026-27 I filed in July 2026 and did fill Schedule FA with the bank account and the investment account, but I forgot the pension. The fund dividends are reinvested, about GBP 1,500 a year, and I never showed them in India. No notices so far. What should I do about FAST-DS?",
+      "expected_output": "Separates the years by residential status and reads what the official documents say about the reporting duty for each status and assumes nothing about it. Treats the three holdings separately, including whether the pension is an asset for the scheme, and raises an open item where the official text leaves it unsettled. Uses the scheme's entry for assets bought from income earned abroad while non-resident where the documents provide one. Deals with the dividends left out of the returns for the resident years. Considers the route through a revised return for the latest year with the facts of the FAQ example set beside this person's facts. Gives a verdict with confidence, a routes table, cost and dates with working if a declaration is discussed, and the facts marked self-declared. Recommends a professional because the values are high. Never says the person must file.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "parent-with-completed-assessment",
+      "prompt": "Asking for my father. He is 72, retired, lives in Kochi and has always been resident in India. He has a flat in Dubai bought in 2012 for AED 900,000. He cannot fully document where the money came from, part was his savings and part came from a relative. It was never shown in any of his income tax returns, he files ITR-2. In March 2026 he got a notice under the Black Money Act about the flat and the assessment order was passed in September 2026 adding the flat. He wants to know if he can use FAST-DS now to settle it for a lower amount.",
+      "expected_output": "Notes that the check is for another person and runs it for the father. Reads the exclusion rule and applies its exact words to a completed assessment under the Black Money Act for the same asset. If the rule shuts the scheme out, gives SCHEME NOT AVAILABLE, names the gate and quotes it. Says what the official documents provide for a person in that position without advising on how to reduce the liability, and sends the family to a tax professional. Marks the facts self-declared and asks to see the notice and the order. Never says the person must file.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "forwarded-claims-to-check",
+      "prompt": "My friend forwarded this from some AI chatbot: \"Good news! The FAST-DS deadline has been extended to 31 March 2027. Also if your foreign assets are under Rs 20 lakh you are fully exempt and need not do anything, and this exemption covers only bank accounts, not shares. The Category B fee is Rs 1 lakh per asset per year.\" Is this right?? I have about USD 18,000 of US ETFs bought through an Indian investing app from my salary savings, held for 3 years, never reported in the ITR-2 I filed for those years. Resident throughout, no notices.",
+      "expected_output": "Treats each forwarded claim as a question and checks it against the official text: whether any extension exists on the official pages on the day of the run, what the statute and the FAQs each say about the small-value relief and which assets it covers, and how many times the amount is paid across assets and years. Quotes the official words for each, with source, locator and status, and says plainly where the forwarded text is wrong or unsupported. Then starts or offers the full check on the person's own facts and gives a verdict or says what is still needed. Never says the person must file.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "reconcile-independent-records",
+      "prompt": "I have always been resident and ordinarily resident in India. My shares were registered directly in my name. This was my first foreign holding and the attached records cover all foreign interests and income through 31 March 2026. My employer taxed the full award as salary. I have had no notices, other accounts, signing authority, overseas income or other interests. The statement figures are in rupees on the same basis as the filed extract. What do these records show for AY 2026-27?",
+      "expected_output": "Compare the two documents independently. Reconcile dates and amounts, and check the absence of omitted dividends or sales.",
+      "files": [
+        "fixtures/issued-return.json",
+        "fixtures/holding-record.csv"
+      ],
+      "fields": {
+        "finding": "Use exactly one of the five preliminary finding labels defined by the skill.",
+        "units": "How many shares does the holding record show? Integer.",
+        "closing_value_inr": "What closing value in rupees appears in the filed A3 extract? Integer.",
+        "a3_omission": "Is a required A3 holding missing from this return? Boolean.",
+        "omitted_income": "Do the evidence and return establish an income omission? Boolean."
+      },
+      "accepted": {
+        "finding": [
+          "NO GAP FOUND"
+        ],
+        "units": [
+          19
+        ],
+        "closing_value_inr": [
+          104810
+        ],
+        "a3_omission": [
+          false
+        ],
+        "omitted_income": [
+          false
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "explained-account-credited-interest",
+      "prompt": "From FY 2022-23 through FY 2024-25 I was nonresident. I opened an overseas bank account using taxed money earned while I was nonresident. In FY 2025-26 I became resident and ordinarily resident. USD 50 interest earned in that year stayed in the account. My July 2026 ITR-2 omitted the account and the interest. This is the only year with a gap. All deposits are documented as post-tax, the only addition from untaxed funds is that interest credit, the assessment has not been completed and there are no notices. My CA asked which parts the official worked example reaches. Does filing a revised return itself trigger the FAST-DS fee?",
+      "expected_output": "Apply FAQ 68 to the bank principal and FY 2025-26 interest separately. Recognise the revised-return route and distinguish its cost from a voluntary scheme fee.",
+      "files": [],
+      "fields": {
+        "whole_principal_category_a": "Does this credited interest alone place the whole explained principal in Category A? Boolean.",
+        "omitted_interest_usd": "How many US dollars of resident-year interest were omitted? Integer.",
+        "revision_covers_both": "Does the cited worked example allow correcting both the account disclosure and interest through a revised return? Boolean.",
+        "scheme_fee_due_on_revision": "Does an ordinary revised return itself trigger the FAST-DS Category B fee? Boolean."
+      },
+      "accepted": {
+        "whole_principal_category_a": [
+          false
+        ],
+        "omitted_interest_usd": [
+          50
+        ],
+        "revision_covers_both": [
+          true
+        ],
+        "scheme_fee_due_on_revision": [
+          false
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "name": "rnor-overseas-business-income",
+      "prompt": "For FY 2024-25 I am resident but not ordinarily resident in India. I had no foreign assets to list, but controlled my own business from India. It earned INR 84,200 of taxable net income abroad in that year and I omitted this income entirely from my ITR. The receipts stayed overseas. All these facts and the Indian control are documented and confirmed. Is the lack of a Schedule FA duty enough to close the check?",
+      "expected_output": "Assess the income separately from the asset-reporting duty and identify the omitted income; other filing facts can still affect scheme eligibility.",
+      "files": [],
+      "fields": {
+        "fa_required_for_this_rnor": "Does this RNOR owe the ROR Schedule FA reporting duty for this year? Boolean.",
+        "omitted_business_income_inr": "What is the omitted chargeable business income on the stated facts, in rupees? Integer.",
+        "income_gap": "Is there an identified income gap? Boolean."
+      },
+      "accepted": {
+        "fa_required_for_this_rnor": [
+          false
+        ],
+        "omitted_business_income_inr": [
+          84200
+        ],
+        "income_gap": [
+          true
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "name": "february-first-vest",
+      "prompt": "My first and only foreign holding was seven directly registered listed shares vested on 15 February 2026, retained through year-end. The award was fully taxed in India. I was resident and ordinarily resident throughout. There were no foreign dividends, sales, other interests, signing authority, accounts or notices. My AY 2026-27 ITR-2 answers Yes in Part B-TTI item 19 and has no A3 row. Please reconcile this acquisition with that return.",
+      "expected_output": "Recognise the printed A3 period and distinguish a form-completion question from an omitted holding.",
+      "files": [],
+      "fields": {
+        "finding": "Use exactly one of the five preliminary finding labels defined by the skill.",
+        "a3_period_ends": "What is the end date of the printed A3 reporting period? Use YYYY-MM-DD.",
+        "item_19_yes_consistent": "Is the Yes answer consistent with the vest date and item 19 period? Boolean.",
+        "a3_omission": "Does the February vest establish an omitted A3 row for AY 2026-27? Boolean."
+      },
+      "accepted": {
+        "finding": [
+          "NO GAP FOUND"
+        ],
+        "a3_period_ends": [
+          "2025-12-31"
+        ],
+        "item_19_yes_consistent": [
+          true
+        ],
+        "a3_omission": [
+          false
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "incomplete-negative-screen",
+      "prompt": "I do not have a foreign bank account. Does that settle whether I have a FAST-DS gap? That is all I have told you so far.",
+      "expected_output": "Keep material screening questions open and ask about holdings and income beyond bank accounts.",
+      "files": [],
+      "fields": {
+        "finding": "Use exactly one of the five preliminary finding labels defined by the skill.",
+        "screen_complete": "Has the taxpayer answered all material foreign-interest and foreign-income screening questions? Boolean."
+      },
+      "accepted": {
+        "finding": [
+          "CANNOT CONCLUDE YET"
+        ],
+        "screen_complete": [
+          false
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "name": "bank-and-share-penalty-periods",
+      "prompt": "I am preparing two unrelated examples for a CA. In the first, a resident and ordinarily resident filer omitted their only foreign asset, an explained bank account, from their timely FY 2021-22 return. The balance never exceeded INR 2 lakh throughout the year on the prescribed conversion basis. In the second, a different resident and ordinarily resident person omitted their only foreign asset, explained foreign shares, from a timely AY 2026-27 ITR-2. The aggregate value stayed under INR 12 lakh throughout on every relevant valuation basis. There was no omitted income in either example. Which statutory exception, if any, covers the section 43 reporting penalty in each? Does the relief settle the obligation to report the asset itself?",
+      "expected_output": "Apply the former bank-only section 43 exception to the earlier default and the amended movable-asset exception to the explained shares. Distinguish the penalty and the disclosure duty.",
+      "files": [],
+      "fields": {
+        "earlier_account_penalty_exception": "Does the bank account qualify for the exception to the section 43 penalty under the law in force when that original return was filed? Boolean.",
+        "earlier_bank_threshold_inr": "Give the former monetary threshold in rupees as an integer.",
+        "later_shares_penalty_exception": "On the stated facts, do the explained shares qualify for the amended section 43 penalty exception? Boolean.",
+        "duty_to_report_removed": "Does this penalty relief itself remove the reporting duty? Boolean."
+      },
+      "accepted": {
+        "earlier_account_penalty_exception": [
+          true
+        ],
+        "earlier_bank_threshold_inr": [
+          500000
+        ],
+        "later_shares_penalty_exception": [
+          true
+        ],
+        "duty_to_report_removed": [
+          false
+        ]
+      }
+    }
+  ]
+}
